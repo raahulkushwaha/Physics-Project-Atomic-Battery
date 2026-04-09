@@ -1,0 +1,2537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ATOMIC ENDURANCE — Next Generation Battery Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<style>
+  .tc-img{
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  object-fit:cover;
+  position:relative;
+  z-index:2;
+}
+/* ─────────────────────────────────────────────
+   RESET & VARIABLES
+───────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#00f5ff;
+  --green:#00ff88;
+  --red:#ff3d6b;
+  --yellow:#ffd700;
+  --purple:#a855f7;
+  --bg0:#020b14;
+  --bg1:#061525;
+  --bg2:#0a1e35;
+  --card:#0d2240;
+  --text:#e2f0ff;
+  --muted:#5a8ab0;
+  --dim:#2a4a6a;
+  --font-display:'Orbitron',monospace;
+  --font-body:'Rajdhani',sans-serif;
+  --font-mono:'Share Tech Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg0);color:var(--text);font-family:var(--font-body);overflow-x:hidden;font-size:16px}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg0)}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px}
+a{text-decoration:none;color:inherit}
+
+/* ─────────────────────────────────────────────
+   LOADER
+───────────────────────────────────────────── */
+#loader{
+  position:fixed;inset:0;z-index:9999;background:var(--bg0);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+  transition:opacity .6s ease,visibility .6s ease;
+}
+#loader.gone{opacity:0;visibility:hidden;pointer-events:none}
+.ld-title{font-family:var(--font-display);font-size:clamp(14px,2vw,18px);letter-spacing:6px;color:var(--blue)}
+.ld-battery{display:flex;align-items:center;gap:0;filter:drop-shadow(0 0 14px var(--blue))}
+.ld-batt-body{
+  width:80px;height:140px;border:2px solid var(--blue);border-radius:8px;
+  position:relative;overflow:hidden;background:rgba(0,245,255,.03);
+}
+.ld-batt-fill{
+  position:absolute;bottom:0;left:0;right:0;height:0%;
+  background:linear-gradient(0deg,var(--blue),var(--green));
+  transition:height .08s linear;box-shadow:0 0 20px var(--blue) inset;
+}
+.ld-batt-tip{width:20px;height:10px;background:var(--blue);border-radius:0 3px 3px 0;opacity:.7}
+.ld-pct{font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--blue);letter-spacing:2px}
+.ld-msg{font-family:var(--font-mono);font-size:11px;letter-spacing:2px;color:var(--muted);min-height:16px}
+
+/* ─────────────────────────────────────────────
+   NAVIGATION
+───────────────────────────────────────────── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;height:58px;
+  background:rgba(2,11,20,.95);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(0,245,255,.12);
+  display:flex;align-items:center;padding:0 20px;gap:16px;
+}
+.nav-logo{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav-logo-icon{font-size:18px}
+.nav-logo-text{font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:2px;white-space:nowrap}
+.nav-logo-text span{color:var(--blue)}
+.nav-steps{display:flex;align-items:center;flex:1;min-width:0;overflow:hidden}
+.nav-step{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:4px 7px;color:var(--dim);transition:color .3s;flex-shrink:0;text-decoration:none;
+}
+.nav-step:hover,.nav-step.active{color:var(--blue)}
+.nav-step.active .sn{background:var(--blue);color:var(--bg0);border-color:var(--blue);box-shadow:0 0 12px var(--blue)}
+.sn{
+  width:22px;height:22px;border-radius:50%;border:1px solid currentColor;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:8px;font-weight:700;transition:all .3s;
+}
+.sl{font-family:var(--font-mono);font-size:7px;letter-spacing:.5px}
+.nc{width:14px;height:1px;background:var(--dim);opacity:.4;flex-shrink:0}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.nav-team-btn{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--green);
+  border:1px solid rgba(0,255,136,.3);padding:5px 10px;border-radius:4px;transition:all .3s;
+}
+.nav-team-btn:hover{background:rgba(0,255,136,.1);box-shadow:0 0 14px rgba(0,255,136,.25)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:5px}
+.hamburger span{display:block;width:20px;height:2px;background:var(--muted);border-radius:2px;transition:.3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-bar{position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .25s linear;width:0%;box-shadow:0 0 6px var(--blue)}
+
+/* Mobile drawer */
+.mob-nav{
+  position:fixed;top:0;right:-100%;width:min(300px,85vw);height:100vh;z-index:600;
+  background:rgba(6,21,37,.98);backdrop-filter:blur(30px);
+  border-left:1px solid rgba(0,245,255,.12);
+  transition:right .4s cubic-bezier(.23,1,.32,1);
+  display:flex;flex-direction:column;padding:20px;gap:0;
+}
+.mob-nav.open{right:0}
+.mob-overlay{position:fixed;inset:0;z-index:590;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);display:none}
+.mob-overlay.open{display:block}
+.mob-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;padding-bottom:14px;border-bottom:1px solid rgba(0,245,255,.1)}
+.mob-close{background:none;border:1px solid var(--dim);color:var(--muted);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:14px;transition:.3s}
+.mob-close:hover{border-color:var(--blue);color:var(--blue)}
+.mob-links{display:flex;flex-direction:column;gap:4px}
+.mob-link{font-family:var(--font-mono);font-size:11px;letter-spacing:1px;color:var(--muted);padding:13px 14px;border-radius:6px;transition:.3s;border:1px solid transparent}
+.mob-link:hover,.mob-link.team-l{border-color:rgba(0,245,255,.15);color:var(--blue);background:rgba(0,245,255,.04)}
+.mob-link.team-l{color:var(--green);border-color:rgba(0,255,136,.2);margin-top:14px}
+
+/* ─────────────────────────────────────────────
+   HERO
+───────────────────────────────────────────── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:space-between;
+  padding:80px clamp(20px,6vw,80px) 60px;position:relative;overflow:hidden;
+}
+/* Animated grid background */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(0,245,255,.025) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(0,245,255,.025) 1px,transparent 1px);
+  background-size:60px 60px;
+  animation:gridShift 20s linear infinite;
+}
+@keyframes gridShift{0%{background-position:0 0}100%{background-position:60px 60px}}
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 70% at 80% 50%,rgba(0,245,255,.06) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-left{position:relative;z-index:2;max-width:600px}
+.hero-badge{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:4px;color:var(--blue);
+  opacity:.8;margin-bottom:18px;display:flex;align-items:center;gap:8px;
+}
+.hero-badge::before{content:'';width:30px;height:1px;background:var(--blue)}
+.h-title{font-family:var(--font-display);line-height:.92;letter-spacing:-2px;margin-bottom:16px}
+.h-t1{display:block;font-size:clamp(48px,8vw,96px);font-weight:900;color:var(--text)}
+.h-t2{display:block;font-size:clamp(48px,8vw,96px);font-weight:900;color:var(--blue);text-shadow:0 0 50px rgba(0,245,255,.5);animation:titlePulse 3s ease infinite}
+@keyframes titlePulse{0%,100%{text-shadow:0 0 40px rgba(0,245,255,.4)}50%{text-shadow:0 0 80px rgba(0,245,255,.7),0 0 120px rgba(0,245,255,.3)}}
+.h-sub{font-family:var(--font-mono);font-size:clamp(9px,1.3vw,13px);letter-spacing:4px;color:var(--muted);margin-bottom:28px}
+.hero-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.hpill{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:1px;
+  padding:6px 14px;border:1px solid rgba(0,245,255,.2);border-radius:20px;
+  color:var(--muted);background:rgba(0,245,255,.04);
+  display:flex;align-items:center;gap:6px;
+}
+.hpill-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 6px var(--blue);animation:dotPulse 2s ease infinite}
+@keyframes dotPulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:13px 28px;border:1px solid var(--blue);border-radius:4px;
+  background:rgba(0,245,255,.07);color:var(--blue);
+  font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:3px;
+  transition:all .3s;cursor:pointer;
+}
+.hero-cta:hover{background:rgba(0,245,255,.16);box-shadow:0 0 28px rgba(0,245,255,.3);transform:translateY(-2px)}
+.hero-cta svg{width:15px;height:15px;animation:arrowBounce 1.8s ease infinite}
+@keyframes arrowBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+/* Hero battery */
+.hero-batt-wrap{
+  position:relative;z-index:2;display:flex;align-items:center;justify-content:center;
+  width:200px;height:320px;flex-shrink:0;margin-right: 80px;
+}
+.hb-glow-ring{
+  position:absolute;inset:-30px;border-radius:50%;
+  border:1px solid rgba(0,245,255,.1);animation:ringPulse 3s ease infinite;
+}
+.hb-glow-ring:nth-child(2){inset:-55px;animation-delay:.8s;opacity:.6}
+.hb-glow-ring:nth-child(3){inset:-80px;animation-delay:1.6s;opacity:.3}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.04);opacity:.8}}
+.hb-svg{width:130px;height:210px;position:relative;z-index:2;filter:drop-shadow(0 0 20px rgba(0,245,255,.4))}
+.hb-fill-rect{animation:battCharge 2.8s ease-in-out infinite}
+@keyframes battCharge{0%{y:188;height:0}75%{y:22;height:166}100%{y:22;height:166}}
+.scroll-cue{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;
+  font-family:var(--font-mono);font-size:8px;letter-spacing:3px;color:var(--dim);
+}
+.scroll-line{width:1px;height:0;background:var(--blue);animation:scrollGrow 1.6s ease infinite}
+@keyframes scrollGrow{0%{height:0;opacity:1}100%{height:40px;opacity:0}}
+
+/* ─────────────────────────────────────────────
+   PHASE SECTIONS — BASE
+───────────────────────────────────────────── */
+.phase{
+  min-height:100vh;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  padding:90px clamp(16px,5vw,60px) 80px;
+}
+.phase.dark{background:var(--bg1)}
+.phase.darker{background:var(--bg0)}
+/* Scanline texture */
+.phase::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,245,255,.008) 3px,rgba(0,245,255,.008) 4px);
+}
+.ph-grid{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(0,245,255,.02) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(0,245,255,.02) 1px,transparent 1px);
+  background-size:50px 50px;
+}
+.ph-num{
+  position:absolute;right:-15px;top:50%;transform:translateY(-50%);
+  font-family:var(--font-display);font-size:clamp(120px,20vw,240px);font-weight:900;
+  color:rgba(0,245,255,.015);line-height:1;letter-spacing:-15px;
+  pointer-events:none;user-select:none;z-index:0;
+}
+.ph-layout{
+  width:100%;max-width:1180px;display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(28px,5vw,64px);align-items:center;position:relative;z-index:1;
+}
+.ph-layout.flip{direction:rtl}
+.ph-layout.flip>*{direction:ltr}
+
+/* Phase text side */
+.ph-tag{font-family:var(--font-mono);font-size:10px;letter-spacing:4px;color:var(--blue);margin-bottom:8px}
+.ph-title{
+  font-family:var(--font-display);font-size:clamp(22px,3.5vw,42px);
+  font-weight:900;line-height:1.05;letter-spacing:-1px;color:var(--text);margin-bottom:20px;
+}
+.ph-title span{color:var(--blue)}
+/* Key stat box */
+.ph-stat{
+  padding:14px 18px;margin-bottom:18px;
+  background:linear-gradient(135deg,rgba(0,245,255,.07),rgba(0,255,136,.03));
+  border:1px solid rgba(0,245,255,.2);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;
+}
+.ph-stat.red-stat{border-color:rgba(255,61,107,.3);border-left-color:var(--red);background:linear-gradient(135deg,rgba(255,61,107,.07),transparent)}
+.ph-stat.green-stat{border-color:rgba(0,255,136,.3);border-left-color:var(--green);background:linear-gradient(135deg,rgba(0,255,136,.07),transparent)}
+.pst-label{font-family:var(--font-mono);font-size:9px;letter-spacing:3px;color:var(--muted);margin-bottom:4px}
+.pst-value{font-family:var(--font-display);font-size:clamp(20px,3vw,34px);font-weight:900;color:var(--blue);letter-spacing:-1px;line-height:1}
+.pst-value.red-v{color:var(--red);text-shadow:0 0 20px rgba(255,61,107,.4)}
+.pst-value.green-v{color:var(--green);text-shadow:0 0 20px rgba(0,255,136,.4)}
+.pst-note{font-family:var(--font-body);font-size:13px;color:var(--muted);margin-top:4px}
+
+/* Bullets */
+.bullets{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.bi{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:11px 14px;border-radius:8px;
+  background:rgba(0,245,255,.03);border:1px solid rgba(0,245,255,.1);
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.bi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--blue);opacity:0;transition:opacity .3s}
+.bi:hover{background:rgba(0,245,255,.07);border-color:rgba(0,245,255,.25);transform:translateX(3px)}
+.bi:hover::before{opacity:1}
+.bi-icon{font-size:18px;line-height:1.3;flex-shrink:0}
+.bi-kw{display:block;font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--blue);margin-bottom:2px}
+.bi-desc{display:block;font-family:var(--font-body);font-size:13px;color:var(--muted);line-height:1.4}
+
+/* Chips row */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.chip{
+  padding:8px 16px;border:1px solid rgba(0,245,255,.15);border-radius:6px;
+  background:rgba(0,245,255,.04);text-align:center;
+}
+.chip.danger{border-color:rgba(255,61,107,.25);background:rgba(255,61,107,.05)}
+.chip-val{font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--blue);display:block}
+.chip.danger .chip-val{color:var(--red)}
+.chip-lbl{font-family:var(--font-mono);font-size:8px;letter-spacing:1px;color:var(--dim);margin-top:2px;display:block}
+
+/* Tags */
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-family:var(--font-mono);font-size:9px;letter-spacing:1px;padding:4px 9px;border:1px solid rgba(0,245,255,.18);border-radius:3px;color:var(--blue);background:rgba(0,245,255,.04);transition:.3s}
+.tag:hover{background:rgba(0,245,255,.12);box-shadow:0 0 10px rgba(0,245,255,.15)}
+
+/* Method pills */
+.mpills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mpill{flex:1;min-width:80px;padding:10px 8px;border:1px solid rgba(0,255,136,.2);border-radius:7px;background:rgba(0,255,136,.03);text-align:center;transition:.3s}
+.mpill:hover{background:rgba(0,255,136,.1);border-color:var(--green);box-shadow:0 0 18px rgba(0,255,136,.15)}
+.mpill-val{font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--green);display:block}
+.mpill-lbl{font-family:var(--font-mono);font-size:7px;letter-spacing:1px;color:var(--dim);margin-top:2px}
+
+/* Perf grid */
+.perf-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.pcard{padding:13px 12px;background:rgba(0,245,255,.03);border:1px solid rgba(0,245,255,.1);border-radius:8px;text-align:center;transition:.3s}
+.pcard:hover{background:rgba(0,245,255,.07);transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,245,255,.08)}
+.pcard-val{font-family:var(--font-display);font-size:17px;font-weight:900}
+.pcard-val.blue{color:var(--blue);text-shadow:0 0 18px rgba(0,245,255,.5)}
+.pcard-val.green{color:var(--green);text-shadow:0 0 18px rgba(0,255,136,.5)}
+.pcard-val.yellow{color:var(--yellow);text-shadow:0 0 18px rgba(255,215,0,.5)}
+.pcard-unit{font-family:var(--font-mono);font-size:8px;letter-spacing:1px;color:var(--dim);margin-top:2px}
+.pcard-name{font-family:var(--font-body);font-size:11px;color:var(--muted);margin-top:3px}
+
+/* Next phase button */
+.npi{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:10}
+.npi-line{width:1px;height:0;background:var(--blue);animation:npLine 1.6s ease infinite}
+@keyframes npLine{0%{height:0;opacity:1}100%{height:28px;opacity:0}}
+.npi-btn{
+  display:flex;align-items:center;gap:8px;padding:7px 18px;
+  background:rgba(2,11,20,.85);border:1px solid rgba(0,245,255,.22);border-radius:20px;
+  font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--muted);
+  backdrop-filter:blur(10px);transition:.3s;
+}
+.npi-btn:hover{color:var(--blue);border-color:rgba(0,245,255,.45);box-shadow:0 0 18px rgba(0,245,255,.12)}
+.npi-arrow{color:var(--blue);animation:arrowShift 1.6s ease infinite}
+@keyframes arrowShift{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.npi-num{color:var(--blue);font-weight:700}
+
+/* ─────────────────────────────────────────────
+   VIZ CARDS
+───────────────────────────────────────────── */
+.vcard{
+  background:var(--card);border:1px solid rgba(0,245,255,.12);border-radius:12px;
+  padding:16px;position:relative;overflow:hidden;transition:.3s;margin-bottom:14px;
+}
+.vcard:last-child{margin-bottom:0}
+.vcard::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:.35}
+.vcard:hover{border-color:rgba(0,245,255,.25);box-shadow:0 6px 30px rgba(0,245,255,.06)}
+.vc-label{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--blue);opacity:.7;margin-bottom:10px}
+.vc-badge{
+  position:absolute;top:12px;right:12px;
+  font-family:var(--font-mono);font-size:7px;letter-spacing:1px;
+  padding:3px 7px;border-radius:3px;
+}
+.vc-badge.red{background:rgba(255,61,107,.12);color:var(--red);border:1px solid rgba(255,61,107,.28)}
+.vc-badge.green{background:rgba(0,255,136,.08);color:var(--green);border:1px solid rgba(0,255,136,.25)}
+
+/* ─────────────────────────────────────────────
+   CANVAS containers — explicit size so content shows
+───────────────────────────────────────────── */
+canvas{display:block;width:100%;height:auto}
+.c-lattice{width:100%;height:220px}
+.c-ion{width:100%;height:250px}
+.c-cycle{width:100%;height:185px}
+.c-energy{width:100%;height:155px}
+.c-radar{width:100%;height:270px}
+
+/* ─────────────────────────────────────────────
+   DENDRITE SVG
+───────────────────────────────────────────── */
+.dendrite-svg{width:100%;height:220px;display:block}
+
+/* Bar compare */
+.bcomp{display:flex;flex-direction:column;gap:9px}
+.brow{display:flex;align-items:center;gap:9px}
+.bname{font-family:var(--font-mono);font-size:9px;color:var(--muted);width:110px;flex-shrink:0;letter-spacing:.5px}
+.btrack{flex:1;height:10px;background:rgba(255,255,255,.04);border-radius:5px;overflow:hidden}
+.bfill{height:100%;border-radius:5px;width:0%;transition:width 1.4s cubic-bezier(.23,1,.32,1)}
+.bfill.danger{background:linear-gradient(90deg,var(--red),#ff6a8a);box-shadow:0 0 8px var(--red)}
+.bfill.success{background:linear-gradient(90deg,var(--blue),var(--green));box-shadow:0 0 8px var(--blue)}
+.bval{font-family:var(--font-mono);font-size:10px;color:var(--text);width:44px;text-align:right}
+
+/* Ion legend */
+.ion-leg{display:flex;gap:14px;justify-content:center;margin-top:8px}
+.il{display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:9px;color:var(--muted)}
+.il-dot{width:9px;height:9px;border-radius:50%}
+.il-dot.p{background:var(--blue);box-shadow:0 0 6px var(--blue)}
+.il-dot.n{background:var(--red);box-shadow:0 0 6px var(--red)}
+
+/* SEI layers */
+.sei-wrap{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.sei-l{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:.5px;
+  padding:6px 11px;border-radius:3px;border:1px solid;
+  transition:transform .2s;
+}
+.sei-l:hover{transform:translateX(3px)}
+
+/* System SVG */
+.sys-svg{width:100%;display:block}
+
+/* ─────────────────────────────────────────────
+   OUTCOME SECTION
+───────────────────────────────────────────── */
+.outcome-wrap{max-width:1100px;width:100%;display:flex;flex-direction:column;align-items:center;gap:44px;position:relative;z-index:2}
+.outcome-header{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.outcome-title{font-family:var(--font-display);font-size:clamp(36px,6vw,72px);font-weight:900;line-height:.9;letter-spacing:-3px}
+.outcome-title span{color:var(--green);text-shadow:0 0 50px rgba(0,255,136,.5)}
+.done-badge{width:76px;height:76px;position:relative;display:flex;align-items:center;justify-content:center}
+.done-ring{position:absolute;inset:0;border:2px solid var(--green);border-radius:50%;animation:spinRing 3s linear infinite,ringGlow 2s ease infinite}
+.done-ring2{position:absolute;inset:-8px;border:1px solid rgba(0,255,136,.25);border-radius:50%;border-top-color:transparent;animation:spinRing 6s linear infinite reverse}
+@keyframes spinRing{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes ringGlow{0%,100%{box-shadow:0 0 18px var(--green)}50%{box-shadow:0 0 38px var(--green),0 0 70px rgba(0,255,136,.3)}}
+.done-inner{font-family:var(--font-display);font-size:26px;color:var(--green);text-shadow:0 0 18px var(--green)}
+.oc-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%}
+.oc-card{
+  padding:20px 16px;background:var(--card);border:1px solid rgba(0,245,255,.12);
+  border-radius:12px;display:flex;flex-direction:column;gap:9px;
+  position:relative;overflow:hidden;transition:.35s;
+}
+.oc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:0;transition:opacity .3s}
+.oc-card:hover{transform:translateY(-6px);box-shadow:0 18px 50px rgba(0,245,255,.09);border-color:rgba(0,245,255,.25)}
+.oc-card:hover::before{opacity:1}
+.oc-card.feat{border-color:rgba(0,255,136,.18)}
+.oc-card.feat::before{opacity:1;background:linear-gradient(90deg,transparent,var(--green),transparent)}
+.oc-card.safe{border-color:rgba(255,215,0,.18)}
+.oc-card.safe::before{opacity:1;background:linear-gradient(90deg,transparent,var(--yellow),transparent)}
+.oc-icon{font-size:26px}
+.oc-title{font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:1px}
+.oc-desc{font-family:var(--font-body);font-size:12px;color:var(--muted);line-height:1.5}
+.oc-tag{font-family:var(--font-mono);font-size:7px;letter-spacing:2px;padding:3px 7px;border-radius:2px;color:var(--blue);border:1px solid rgba(0,245,255,.18);display:inline-block;margin-top:auto}
+.oc-card.feat .oc-tag{color:var(--green);border-color:rgba(0,255,136,.28)}
+.oc-card.safe .oc-tag{color:var(--yellow);border-color:rgba(255,215,0,.28)}
+.outcome-stats{display:flex;width:100%;background:var(--card);border:1px solid rgba(0,245,255,.12);border-radius:12px;overflow:hidden}
+.os{flex:1;text-align:center;padding:24px 12px;position:relative;transition:background .3s}
+.os:hover{background:rgba(0,245,255,.04)}
+.os-n{font-family:var(--font-display);font-size:clamp(28px,4vw,52px);font-weight:900;color:var(--blue);text-shadow:0 0 36px rgba(0,245,255,.5);letter-spacing:-2px}
+.os-u{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--dim);margin-top:3px}
+.os-l{font-family:var(--font-body);font-size:11px;color:var(--muted);margin-top:3px}
+.os-div{width:1px;background:rgba(0,245,255,.1)}
+.wf-trail{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:center}
+.wft{font-family:var(--font-mono);font-size:8px;letter-spacing:1px;padding:3px 7px;border-radius:2px}
+.wft.done{color:var(--dim);background:rgba(255,255,255,.02)}
+.wft.curr{color:var(--green);background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.25);box-shadow:0 0 10px rgba(0,255,136,.15)}
+.wf-arr{color:var(--dim);font-size:10px}
+
+/* Outcome particles */
+#out-particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+
+/* ─────────────────────────────────────────────
+   TEAM SECTION
+───────────────────────────────────────────── */
+.team-sec{min-height:auto;padding:80px clamp(16px,5vw,60px);background:var(--bg0);position:relative}
+.team-sec::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,245,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,.015) 1px,transparent 1px);background-size:50px 50px;pointer-events:none}
+.team-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.team-hdr{text-align:center;margin-bottom:50px}
+.team-title{font-family:var(--font-display);font-size:clamp(28px,5vw,56px);font-weight:900;line-height:.9;letter-spacing:-2px;margin-bottom:12px}
+.team-title span{color:var(--blue);text-shadow:0 0 40px rgba(0,245,255,.4)}
+.team-sub{font-family:var(--font-body);font-size:15px;color:var(--muted);letter-spacing:1px}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+/* Flip cards */
+.tc-wrap{perspective:1000px;height:320px}
+.tc{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.23,1,.32,1);cursor:pointer}
+.tc-wrap:hover .tc{transform:rotateY(180deg)}
+.tc-f,.tc-b{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:22px 16px;gap:10px;
+}
+.tc-f{background:var(--card);border:1px solid rgba(0,245,255,.12);position:relative;overflow:hidden}
+.tc-f::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent)}
+.tc-f::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at top,rgba(0,245,255,.04) 0%,transparent 60%)}
+.tc-b{transform:rotateY(180deg);border:1px solid var(--card-col,var(--blue));box-shadow:0 0 30px rgba(0,245,255,.08)}
+.tc-ava{
+  width:72px;height:72px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  background:radial-gradient(circle,rgba(0,100,160,.4) 0%,transparent 70%);
+}
+.tc-ava-ring{
+  position:absolute;inset:-3px;border-radius:50%;
+  border:2px solid var(--ava-col,var(--blue));
+  animation:ringPulse 2.5s ease infinite;
+  opacity:.6;
+}
+.tc-init{font-family:var(--font-display);font-size:22px;font-weight:900;color:var(--ava-col,var(--blue));text-shadow:0 0 16px var(--ava-col,var(--blue));position:relative;z-index:1}
+.tc-name{font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:1px;text-align:center}
+.tc-role{font-family:var(--font-body);font-size:12px;color:var(--muted);text-align:center}
+.tc-badge{font-family:var(--font-mono);font-size:7px;letter-spacing:2px;padding:3px 8px;border:1px solid rgba(0,245,255,.2);border-radius:3px;color:var(--blue);background:rgba(0,245,255,.05)}
+.tc-hint{font-family:var(--font-mono);font-size:7px;color:var(--dim);letter-spacing:1px;margin-top:auto}
+/* Back */
+.tc-b-icon{font-size:28px}
+.tc-b-name{font-family:var(--font-display);font-size:12px;font-weight:700;color:var(--card-col,var(--blue));text-shadow:0 0 16px var(--card-col,var(--blue));text-align:center}
+.tc-b-role{font-family:var(--font-mono);font-size:8px;letter-spacing:2px;color:var(--dim)}
+.tc-b-desc{font-family:var(--font-body);font-size:11px;color:var(--muted);text-align:center;line-height:1.55}
+.tc-b-skills{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:auto}
+.tc-b-skills span{font-family:var(--font-mono);font-size:7px;padding:2px 6px;border-radius:2px;background:rgba(0,245,255,.08);border:1px solid rgba(0,245,255,.15);color:var(--card-col,var(--blue))}
+
+/* ─────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────── */
+footer{background:var(--bg1);border-top:1px solid rgba(0,245,255,.1);padding:60px clamp(16px,6vw,80px) 28px;position:relative;overflow:hidden}
+footer::before{content:'';position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:500px;height:1px;background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:.4}
+.ft-orbit{
+  position:absolute;top:40px;right:clamp(20px,8vw,100px);
+  width:100px;height:100px;
+}
+.ft-orb-ring{position:absolute;border-radius:50%;border:1px solid rgba(0,245,255,.12);display:flex;align-items:flex-start;justify-content:center}
+.ft-orb-ring:nth-child(1){inset:0;animation:spinRing 6s linear infinite}
+.ft-orb-ring:nth-child(2){inset:15px;animation:spinRing 3.5s linear infinite reverse}
+.ft-orb-ring:nth-child(3){inset:30px;animation:spinRing 2s linear infinite}
+.ft-orb-dot{width:5px;height:5px;border-radius:50%;margin-top:-2.5px}
+.ft-orb-ring:nth-child(1) .ft-orb-dot{background:var(--blue);box-shadow:0 0 8px var(--blue)}
+.ft-orb-ring:nth-child(2) .ft-orb-dot{background:var(--green);box-shadow:0 0 8px var(--green)}
+.ft-orb-ring:nth-child(3) .ft-orb-dot{background:var(--purple);box-shadow:0 0 8px var(--purple)}
+.ft-center{position:absolute;inset:40px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:clamp(18px,4vw,48px);max-width:1200px;margin:0 auto 48px}
+.ft-col{display:flex;flex-direction:column;gap:14px}
+.ft-logo{display:flex;align-items:center;gap:9px}
+.ft-logo-i{font-size:18px}
+.ft-logo-t{font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:2px}
+.ft-logo-t span{color:var(--blue)}
+.ft-desc{font-family:var(--font-body);font-size:13px;color:var(--muted);line-height:1.6;max-width:280px}
+/* Mini battery */
+.ft-batt{display:flex;align-items:center;gap:9px}
+.ft-batt-body{width:40px;height:15px;border:1.5px solid rgba(0,245,255,.4);border-radius:3px;position:relative;overflow:hidden}
+.ft-batt-fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,var(--blue),var(--green));animation:fBatt 2.2s ease-in-out infinite}
+@keyframes fBatt{0%{width:0%}80%{width:100%}100%{width:100%}}
+.ft-batt-tip{width:4px;height:8px;background:rgba(0,245,255,.4);border-radius:0 2px 2px 0;align-self:center}
+.ft-batt-lbl{font-family:var(--font-mono);font-size:8px;letter-spacing:2px;color:var(--green);animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.ft-col-title{font-family:var(--font-display);font-size:9px;font-weight:700;letter-spacing:3px;color:var(--blue);padding-bottom:10px;border-bottom:1px solid rgba(0,245,255,.1)}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:7px}
+.ft-links li{font-family:var(--font-body);font-size:13px}
+.ft-links a{color:var(--muted);transition:color .3s;display:flex;align-items:center;gap:7px}
+.ft-links a:hover{color:var(--blue)}
+.ft-num{font-family:var(--font-mono);font-size:8px;color:var(--dim)}
+.ft-role{font-family:var(--font-mono);font-size:7px;letter-spacing:1px;padding:2px 5px;border-radius:2px;background:rgba(0,245,255,.07);color:var(--blue);border:1px solid rgba(0,245,255,.15)}
+.ft-tech-li{display:flex;align-items:center;gap:8px;font-family:var(--font-body);font-size:12px;color:var(--muted)}
+.ft-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.ft-dot.b{background:var(--blue);box-shadow:0 0 5px var(--blue)}
+.ft-dot.g{background:var(--green);box-shadow:0 0 5px var(--green)}
+.ft-bottom{max-width:1200px;margin:0 auto;padding-top:22px;border-top:1px solid rgba(0,245,255,.08);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ft-copy,.ft-badge{font-family:var(--font-mono);font-size:9px;letter-spacing:1px;color:var(--dim)}
+.ft-badge{padding:3px 7px;border:1px solid rgba(255,255,255,.07);border-radius:2px}
+.ft-bt-l,.ft-bt-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ft-sep{color:var(--dim);opacity:.3}
+
+/* ─────────────────────────────────────────────
+   REVEAL ANIMATIONS
+───────────────────────────────────────────── */
+.rv-l,.rv-r,.rv-u{opacity:0;will-change:opacity,transform;transition:opacity .8s ease,transform .8s cubic-bezier(.23,1,.32,1)}
+.rv-l{transform:translateX(-50px)}
+.rv-r{transform:translateX(50px)}
+.rv-u{transform:translateY(35px)}
+.rv-l.in,.rv-r.in,.rv-u.in{opacity:1;transform:translate(0)}
+
+/* Tooltip */
+#tip{
+  position:fixed;z-index:9000;background:rgba(6,21,37,.96);
+  border:1px solid rgba(0,245,255,.3);border-radius:7px;padding:9px 13px;
+  font-family:var(--font-mono);font-size:10px;color:var(--text);
+  backdrop-filter:blur(10px);box-shadow:0 6px 28px rgba(0,245,255,.12);
+  display:none;min-width:150px;pointer-events:none;
+}
+#tip .tt1{color:var(--dim);font-size:8px;margin-bottom:5px}
+#tip .tt2{color:var(--blue)}
+#tip .tt3{color:var(--red)}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────────── */
+@media(max-width:1180px){
+  .oc-cards{grid-template-columns:1fr 1fr}
+  .ft-grid{grid-template-columns:1fr 1fr}
+  .ft-orbit{display:none}
+}
+@media(max-width:960px){
+  .nav-steps,.compare-toggle,.nav-team-btn{display:none}
+  .hamburger{display:flex}
+  .ph-layout,.ph-layout.flip{grid-template-columns:1fr;direction:ltr;gap:30px}
+  .hero{flex-direction:column;padding-top:90px;text-align:center;gap:40px}
+  .hero-left{max-width:100%}
+  .hero-pills{justify-content:center}
+  .hero-cta{margin:0 auto}
+  .hero-batt-wrap{display:none}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .ph-num{font-size:100px}
+}
+@media(max-width:700px){
+  .oc-cards{grid-template-columns:1fr 1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .ft-grid{grid-template-columns:1fr}
+  .outcome-stats{flex-wrap:wrap}
+  .os-div{display:none}
+  .os{flex:1 0 45%;padding:18px 10px}
+  .ft-bottom{flex-direction:column}
+  .wf-trail{display:none}
+}
+@media(max-width:480px){
+  .oc-cards{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
+  .tc-wrap{height:280px}
+  .chips{flex-wrap:wrap}
+  .perf-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ─────────────────────────────────────────────
+   NDAB — NANO DIAMOND ATOMIC BATTERY SECTION
+───────────────────────────────────────────── */
+.ndab-sec{
+  background:var(--bg0);
+  padding:90px clamp(16px,5vw,60px) 80px;
+  position:relative;overflow:hidden;
+}
+.ndab-sec::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(168,85,247,.018) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(168,85,247,.018) 1px,transparent 1px);
+  background-size:50px 50px;
+}
+.ndab-sec::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(168,85,247,.06),transparent 70%);
+}
+.ndab-inner{position:relative;z-index:1;max-width:1180px;margin:0 auto}
+.ndab-ph-tag{font-family:var(--font-mono);font-size:10px;letter-spacing:4px;color:var(--purple);margin-bottom:10px;text-align:center}
+.ndab-main-title{
+  font-family:var(--font-display);font-size:clamp(26px,4.5vw,52px);
+  font-weight:900;letter-spacing:-2px;text-align:center;line-height:1.05;margin-bottom:10px;
+}
+.ndab-main-title span{color:var(--purple);text-shadow:0 0 40px rgba(168,85,247,.5)}
+.ndab-sub{font-family:var(--font-mono);font-size:11px;letter-spacing:3px;color:var(--muted);text-align:center;margin-bottom:14px}
+
+/* Clarification banner */
+.ndab-clarify{
+  max-width:820px;margin:0 auto 50px;
+  padding:16px 22px;border-radius:10px;
+  background:linear-gradient(135deg,rgba(255,215,0,.06),rgba(255,61,107,.04));
+  border:1px solid rgba(255,215,0,.35);border-left:4px solid var(--yellow);
+  display:flex;gap:14px;align-items:flex-start;
+}
+.ndab-clarify-icon{font-size:20px;flex-shrink:0;margin-top:2px}
+.ndab-clarify-text{font-family:var(--font-body);font-size:14px;color:var(--text);line-height:1.6}
+.ndab-clarify-text strong{color:var(--yellow)}
+
+/* Section header inside NDAB */
+.ndab-sh{
+  display:flex;align-items:center;gap:14px;margin:44px 0 20px;
+}
+.ndab-sh-num{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--purple);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:11px;font-weight:700;color:var(--purple);
+  flex-shrink:0;box-shadow:0 0 14px rgba(168,85,247,.2);
+}
+.ndab-sh-title{
+  font-family:var(--font-display);font-size:clamp(16px,2.2vw,22px);
+  font-weight:900;letter-spacing:-0.5px;color:var(--text);
+}
+.ndab-sh-title span{color:var(--purple)}
+
+/* Two-col grid */
+.ndab-2col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);align-items:start}
+.ndab-2col.trio{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:900px){.ndab-2col,.ndab-2col.trio{grid-template-columns:1fr}}
+
+/* NDAB info card */
+.ndab-card{
+  padding:20px 22px;border-radius:10px;
+  background:rgba(168,85,247,.04);border:1px solid rgba(168,85,247,.18);
+  transition:all .3s;
+}
+.ndab-card:hover{background:rgba(168,85,247,.09);border-color:rgba(168,85,247,.35);transform:translateY(-2px);box-shadow:0 8px 28px rgba(168,85,247,.1)}
+.ndab-card.blue{background:rgba(0,245,255,.04);border-color:rgba(0,245,255,.18)}
+.ndab-card.blue:hover{background:rgba(0,245,255,.09);border-color:rgba(0,245,255,.35);box-shadow:0 8px 28px rgba(0,245,255,.1)}
+.ndab-card.green{background:rgba(0,255,136,.04);border-color:rgba(0,255,136,.18)}
+.ndab-card.green:hover{background:rgba(0,255,136,.09);border-color:rgba(0,255,136,.35);box-shadow:0 8px 28px rgba(0,255,136,.1)}
+.ndab-card.yellow{background:rgba(255,215,0,.04);border-color:rgba(255,215,0,.18)}
+.ndab-card-icon{font-size:26px;margin-bottom:10px}
+.ndab-card-title{font-family:var(--font-mono);font-size:10px;letter-spacing:3px;color:var(--purple);margin-bottom:8px}
+.ndab-card.blue .ndab-card-title{color:var(--blue)}
+.ndab-card.green .ndab-card-title{color:var(--green)}
+.ndab-card.yellow .ndab-card-title{color:var(--yellow)}
+.ndab-card-body{font-family:var(--font-body);font-size:14px;color:var(--muted);line-height:1.65}
+.ndab-card-body strong{color:var(--text)}
+
+/* Key term highlight */
+.kterm{
+  display:inline-block;padding:1px 6px;border-radius:3px;
+  background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.25);
+  color:var(--purple);font-family:var(--font-mono);font-size:12px;
+  font-weight:600;
+}
+.kterm.b{background:rgba(0,245,255,.12);border-color:rgba(0,245,255,.25);color:var(--blue)}
+.kterm.g{background:rgba(0,255,136,.12);border-color:rgba(0,255,136,.25);color:var(--green)}
+.kterm.y{background:rgba(255,215,0,.12);border-color:rgba(255,215,0,.25);color:var(--yellow)}
+.kterm.r{background:rgba(255,61,107,.12);border-color:rgba(255,61,107,.25);color:var(--red)}
+
+/* Process steps */
+.ndab-steps{display:flex;flex-direction:column;gap:0}
+.ndab-step{
+  display:flex;gap:16px;align-items:flex-start;
+  padding:14px 16px;position:relative;
+}
+.ndab-step::after{
+  content:'';position:absolute;left:32px;bottom:-1px;top:auto;
+  width:1px;height:calc(100%);background:rgba(168,85,247,.2);
+  pointer-events:none;
+}
+.ndab-step:last-child::after{display:none}
+.ndab-step-num{
+  width:30px;height:30px;border-radius:50%;border:1.5px solid var(--purple);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  font-family:var(--font-display);font-size:10px;font-weight:700;color:var(--purple);
+  background:rgba(168,85,247,.08);position:relative;z-index:1;
+}
+.ndab-step-content{}
+.ndab-step-title{font-family:var(--font-mono);font-size:10px;letter-spacing:2px;color:var(--purple);margin-bottom:4px}
+.ndab-step-desc{font-family:var(--font-body);font-size:13px;color:var(--muted);line-height:1.55}
+
+/* Equation box */
+.ndab-eq{
+  padding:18px 22px;border-radius:10px;margin:16px 0;
+  background:rgba(0,245,255,.04);border:1px solid rgba(0,245,255,.2);
+  border-left:3px solid var(--blue);
+  font-family:var(--font-mono);font-size:15px;color:var(--blue);
+  text-align:center;letter-spacing:2px;
+}
+.ndab-eq-label{font-size:9px;color:var(--muted);letter-spacing:3px;margin-bottom:8px;text-transform:uppercase}
+.ndab-eq-formula{font-size:clamp(14px,2vw,18px);color:var(--blue);text-shadow:0 0 20px rgba(0,245,255,.4)}
+.ndab-eq-note{font-size:11px;color:var(--muted);margin-top:8px;letter-spacing:1px}
+
+/* Diagram placeholder */
+.ndab-diag{
+  border:1px dashed rgba(168,85,247,.3);border-radius:10px;
+  padding:30px 20px;text-align:center;
+  background:rgba(168,85,247,.03);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  min-height:160px;
+}
+.ndab-diag.blue-d{border-color:rgba(0,245,255,.3);background:rgba(0,245,255,.03)}
+.ndab-diag.green-d{border-color:rgba(0,255,136,.3);background:rgba(0,255,136,.03)}
+.ndab-diag-icon{font-size:36px;opacity:.7}
+.ndab-diag-label{font-family:var(--font-mono);font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:4px}
+.ndab-diag-sub{font-family:var(--font-body);font-size:11px;color:var(--dim)}
+
+/* Comparison table */
+.ndab-table{width:100%;border-collapse:collapse;margin:16px 0}
+.ndab-table th{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:2px;
+  padding:10px 14px;text-align:left;color:var(--blue);
+  border-bottom:1px solid rgba(0,245,255,.2);background:rgba(0,245,255,.04);
+}
+.ndab-table td{
+  font-family:var(--font-body);font-size:13px;color:var(--muted);
+  padding:11px 14px;border-bottom:1px solid rgba(0,245,255,.07);
+}
+.ndab-table tr:hover td{background:rgba(0,245,255,.03)}
+.ndab-table td:first-child{color:var(--text);font-weight:600}
+.ndab-table .hi{color:var(--green);font-weight:600}
+.ndab-table .lo{color:var(--red)}
+
+/* Safety badges */
+.ndab-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ndab-badge{
+  padding:8px 14px;border-radius:6px;
+  font-family:var(--font-mono);font-size:9px;letter-spacing:2px;
+  display:flex;align-items:center;gap:7px;
+}
+.ndab-badge.safe{color:var(--green);border:1px solid rgba(0,255,136,.25);background:rgba(0,255,136,.06)}
+.ndab-badge.info{color:var(--blue);border:1px solid rgba(0,245,255,.25);background:rgba(0,245,255,.06)}
+.ndab-badge.warn{color:var(--yellow);border:1px solid rgba(255,215,0,.25);background:rgba(255,215,0,.06)}
+.ndab-badge-dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor}
+
+/* Application cards row */
+.ndab-app-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:8px}
+.ndab-app{
+  padding:18px 16px;border-radius:10px;text-align:center;
+  background:rgba(0,245,255,.03);border:1px solid rgba(0,245,255,.12);
+  transition:all .3s;
+}
+.ndab-app:hover{background:rgba(0,245,255,.08);border-color:rgba(0,245,255,.3);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,245,255,.08)}
+.ndab-app-icon{font-size:32px;margin-bottom:10px}
+.ndab-app-title{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--blue);margin-bottom:6px}
+.ndab-app-desc{font-family:var(--font-body);font-size:12px;color:var(--muted);line-height:1.5}
+
+/* Summary box */
+.ndab-summary{
+  padding:24px 28px;border-radius:12px;margin-top:14px;
+  background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(0,245,255,.04));
+  border:1px solid rgba(168,85,247,.25);
+}
+.ndab-summary-title{font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:2px;color:var(--purple);margin-bottom:14px}
+.ndab-sum-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.ndab-sum-list li{
+  font-family:var(--font-body);font-size:14px;color:var(--muted);
+  padding-left:20px;position:relative;line-height:1.5;
+}
+.ndab-sum-list li::before{
+  content:'▸';position:absolute;left:0;color:var(--purple);font-size:12px;top:1px;
+}
+.ndab-sum-list li strong{color:var(--text)}
+
+/* Stat pill row */
+.ndab-stats-row{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.ndab-stat-pill{
+  flex:1;min-width:130px;padding:14px 16px;border-radius:10px;text-align:center;
+  background:rgba(168,85,247,.05);border:1px solid rgba(168,85,247,.2);
+  transition:.3s;
+}
+.ndab-stat-pill:hover{background:rgba(168,85,247,.12)}
+.ndab-stat-val{font-family:var(--font-display);font-size:20px;font-weight:900;color:var(--purple);display:block;letter-spacing:-0.5px}
+.ndab-stat-val.b{color:var(--blue)}
+.ndab-stat-val.g{color:var(--green)}
+.ndab-stat-val.y{color:var(--yellow)}
+.ndab-stat-label{font-family:var(--font-mono);font-size:8px;letter-spacing:2px;color:var(--dim);margin-top:4px;display:block}
+
+/* Divider */
+.ndab-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(168,85,247,.2),transparent);margin:10px 0}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     LOADER
+══════════════════════════════════════════ -->
+<div id="loader">
+  <div class="ld-title">INITIALIZING RESEARCH SYSTEM</div>
+  <div class="ld-battery">
+    <div class="ld-batt-body">
+      <div class="ld-batt-fill" id="ldFill"></div>
+    </div>
+    <div class="ld-batt-tip"></div>
+  </div>
+  <div class="ld-pct" id="ldPct">0%</div>
+  <div class="ld-msg" id="ldMsg">Loading atomic data...</div>
+</div>
+
+<!-- Tooltip -->
+<div id="tip"><div class="tt1"></div><div class="tt2"></div><div class="tt3"></div></div>
+
+<!-- ══════════════════════════════════════════
+     NAV
+══════════════════════════════════════════ -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <span class="nav-logo-icon">⚡</span>
+    <span class="nav-logo-text">ATOMIC <span>ENDURANCE</span></span>
+  </a>
+  <div class="nav-steps" id="navSteps">
+    <a href="#ph1" class="nav-step active" data-p="1"><span class="sn">01</span><span class="sl">PROBLEM</span></a>
+    <div class="nc"></div>
+    <a href="#ph2" class="nav-step" data-p="2"><span class="sn">02</span><span class="sl">RESEARCH</span></a>
+    <div class="nc"></div>
+    <a href="#ph3" class="nav-step" data-p="3"><span class="sn">03</span><span class="sl">CONCEPT</span></a>
+    <div class="nc"></div>
+    <a href="#ph4" class="nav-step" data-p="4"><span class="sn">04</span><span class="sl">DESIGN</span></a>
+    <div class="nc"></div>
+    <a href="#ph5" class="nav-step" data-p="5"><span class="sn">05</span><span class="sl">SIM</span></a>
+    <div class="nc"></div>
+    <a href="#ph6" class="nav-step" data-p="6"><span class="sn">06</span><span class="sl">EVAL</span></a>
+    <div class="nc"></div>
+    <a href="#ph7" class="nav-step" data-p="7"><span class="sn">07</span><span class="sl">NDAB</span></a>
+    <div class="nc"></div>
+    <a href="#ph8" class="nav-step" data-p="8"><span class="sn">08</span><span class="sl">INTRO</span></a>
+    <div class="nc"></div>
+    <a href="#ph9" class="nav-step" data-p="9"><span class="sn">09</span><span class="sl">BACKGROUND</span></a>
+    <div class="nc"></div>
+    <a href="#ph10" class="nav-step" data-p="10"><span class="sn">10</span><span class="sl">PRINCIPLE</span></a>
+    <div class="nc"></div>
+    <a href="#ph11" class="nav-step" data-p="11"><span class="sn">11</span><span class="sl">WHY?</span></a>
+    <div class="nc"></div>
+    <a href="#ph12" class="nav-step" data-p="12"><span class="sn">12</span><span class="sl">PROCESS</span></a>
+    <div class="nc"></div>
+    <a href="#ph13" class="nav-step" data-p="13"><span class="sn">13</span><span class="sl">SAFETY</span></a>
+    <div class="nc"></div>
+    <a href="#ph14" class="nav-step" data-p="14"><span class="sn">14</span><span class="sl">PERFORMANCE</span></a>
+    <div class="nc"></div>
+    <a href="#ph15" class="nav-step" data-p="15"><span class="sn">15</span><span class="sl">APPLICATIONS</span></a>
+    <div class="nc"></div>
+    <a href="#ph16" class="nav-step" data-p="16"><span class="sn">16</span><span class="sl">OUTCOME</span></a>
+  </div>
+  <div class="nav-right">
+    <a href="#ndab" class="nav-team-btn" style="color:var(--purple);border-color:rgba(168,85,247,.35)">NDAB</a>
+    <a href="#team" class="nav-team-btn">THE TEAM</a>
+    <button class="hamburger" id="hbg" aria-label="menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav-bar" id="navBar"></div>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="mob-overlay" id="mobOver"></div>
+<div class="mob-nav" id="mobNav">
+  <div class="mob-head">
+    <span class="nav-logo-text" style="font-family:var(--font-display);font-size:11px;letter-spacing:2px">ATOMIC <span style="color:var(--blue)">ENDURANCE</span></span>
+    <button class="mob-close" id="mobClose">✕</button>
+  </div>
+  <div class="mob-links">
+    <a href="#ph1" class="mob-link">01 — Problem Identification</a>
+    <a href="#ph2" class="mob-link">02 — Research &amp; Analysis</a>
+    <a href="#ph3" class="mob-link">03 — Concept Development</a>
+    <a href="#ph4" class="mob-link">04 — System Design</a>
+    <a href="#ph5" class="mob-link">05 — Development &amp; Simulation</a>
+    <a href="#ph6" class="mob-link">06 — Performance Evaluation</a>
+    <a href="#ndab" class="mob-link" style="color:var(--purple);border-color:rgba(168,85,247,.2);background:rgba(168,85,247,.04)">07 — NDAB</a>
+    <a href="#team" class="mob-link team-l">About the Team</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="hero" class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">RESEARCH PROJECT · 2025</div>
+    <h1 class="h-title">
+      <span class="h-t1">ATOMIC</span>
+      <span class="h-t2">ENDURANCE</span>
+    </h1>
+    <div class="h-sub">NEXT GENERATION BATTERY SYSTEMS</div>
+    <div class="hero-pills">
+      <div class="hpill"><span class="hpill-dot"></span>SOLID-STATE TECHNOLOGY</div>
+      <div class="hpill"><span class="hpill-dot" style="background:var(--green);box-shadow:0 0 6px var(--green)"></span>NANO-SCALE ENGINEERING</div>
+      <div class="hpill"><span class="hpill-dot" style="background:var(--yellow);box-shadow:0 0 6px var(--yellow);animation-delay:.5s"></span>5000+ CYCLE LIFE</div>
+    </div>
+ <a href="assets/files/workflow.pdf" target="_blank" class="hero-cta">
+      VIEW WORKFLOW
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18">
+  <path d="M12 3v12"></path>
+  <path d="M7 10l5 5 5-5"></path>
+  <path d="M5 21h14"></path>
+</svg>
+    </a>
+  </div>
+  <div class="hero-batt-wrap">
+    <div class="hb-glow-ring"></div>
+    <div class="hb-glow-ring"></div>
+    <div class="hb-glow-ring"></div>
+    <svg class="hb-svg" viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bG" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#00f5ff"/><stop offset="50%" stop-color="#00ff88"/><stop offset="100%" stop-color="#00f5ff"/>
+        </linearGradient>
+        <filter id="bF"><feGaussianBlur stdDeviation="2.5" result="b"/><feComposite in="SourceGraphic" in2="b" operator="over"/></filter>
+      </defs>
+      <rect x="38" y="4" width="44" height="13" rx="4" fill="none" stroke="#00f5ff" stroke-width="1.5" opacity=".7"/>
+      <rect x="5" y="17" width="110" height="178" rx="8" fill="none" stroke="#00f5ff" stroke-width="1.5"/>
+      <rect class="hb-fill-rect" x="9" y="188" width="102" height="0" rx="4" fill="url(#bG)" filter="url(#bF)" opacity=".88"/>
+      <line x1="60" y1="78" x2="46" y2="112" stroke="#00f5ff" stroke-width="3" stroke-linecap="round"/>
+      <line x1="46" y1="112" x2="63" y2="112" stroke="#00f5ff" stroke-width="3" stroke-linecap="round"/>
+      <line x1="63" y1="112" x2="49" y2="148" stroke="#00f5ff" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="scroll-cue">
+    <div class="scroll-line"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHASE 1 — PROBLEM
+══════════════════════════════════════════ -->
+<section id="ph1" class="phase dark" data-phase="1">
+  <div class="ph-grid"></div>
+  <div class="ph-num">01</div>
+  <div class="ph-layout">
+    <div class="rv-l">
+      <div class="ph-tag">PHASE 01</div>
+      <h2 class="ph-title">PROBLEM<br/><span>IDENTIFICATION</span></h2>
+      <div class="ph-stat red-stat">
+        <div class="pst-label">CRITICAL FAILURE MODE</div>
+        <div class="pst-value red-v">~500 CYCLES</div>
+        <div class="pst-note">Li-Ion degrades past 20% capacity loss by cycle 500</div>
+      </div>
+      <div class="bullets">
+        <div class="bi"><span class="bi-icon">⚠️</span><div><span class="bi-kw">DENDRITE GROWTH</span><span class="bi-desc">Microscopic lithium spikes pierce the separator — causing short circuits &amp; fires</span></div></div>
+        <div class="bi"><span class="bi-icon">🐢</span><div><span class="bi-kw">SLOW ION MOVEMENT</span><span class="bi-desc">Intercalation kinetics bottleneck limits how fast the battery can charge or deliver power</span></div></div>
+        <div class="bi"><span class="bi-icon">🔥</span><div><span class="bi-kw">THERMAL RUNAWAY</span><span class="bi-desc">Liquid electrolyte is flammable — any failure can trigger an uncontrollable heat cascade</span></div></div>
+      </div>
+      <div class="chips">
+        <div class="chip"><span class="chip-val">~500</span><span class="chip-lbl">Avg Cycle Life</span></div>
+        <div class="chip danger"><span class="chip-val">+150°C</span><span class="chip-lbl">Runaway Temp</span></div>
+        <div class="chip danger"><span class="chip-val">20%</span><span class="chip-lbl">Capacity Loss</span></div>
+      </div>
+    </div>
+    <div class="rv-r">
+      <div class="vcard">
+        <div class="vc-label">DENDRITE GROWTH — LIVE SIMULATION</div>
+        <svg class="dendrite-svg" viewBox="0 0 320 220" id="dendSvg" xmlns="http://www.w3.org/2000/svg">
+          <defs><filter id="dg"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <rect x="0" y="170" width="320" height="50" fill="#061525" stroke="#00f5ff" stroke-width=".8" opacity=".9"/>
+          <text x="10" y="200" font-family="Share Tech Mono" font-size="9" fill="#00f5ff" opacity=".55">ANODE (Lithium Metal)</text>
+          <rect x="0" y="50" width="320" height="120" fill="#030f1c" opacity=".6"/>
+          <text x="10" y="115" font-family="Share Tech Mono" font-size="9" fill="#00f5ff22">LIQUID ELECTROLYTE — FLAMMABLE</text>
+          <rect x="0" y="0" width="320" height="50" fill="#1a0814" stroke="#ff3d6b" stroke-width=".8" opacity=".9"/>
+          <text x="10" y="34" font-family="Share Tech Mono" font-size="9" fill="#ff3d6b" opacity=".7">CATHODE (NMC)</text>
+          <line x1="0" y1="50" x2="320" y2="50" stroke="#ff3d6b" stroke-width=".4" stroke-dasharray="4,4" opacity=".4"/>
+          <line x1="0" y1="170" x2="320" y2="170" stroke="#00f5ff" stroke-width=".4" stroke-dasharray="4,4" opacity=".4"/>
+          <g id="dg-group" filter="url(#dg)"></g>
+        </svg>
+        <div class="vc-badge red">⚠ FAILURE RISK</div>
+      </div>
+      <div class="vcard">
+        <div class="vc-label">CYCLE LIFE COMPARISON</div>
+        <div class="bcomp">
+          <div class="brow"><span class="bname">Li-Ion (today)</span><div class="btrack"><div class="bfill danger" data-w="18%"></div></div><span class="bval">~500</span></div>
+          <div class="brow"><span class="bname">AE Target</span><div class="btrack"><div class="bfill success" data-w="100%"></div></div><span class="bval">5000+</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="npi"><div class="npi-line"></div><a href="#ph2" class="npi-btn"><span>NEXT: RESEARCH &amp; ANALYSIS</span><span class="npi-arrow">→</span><span class="npi-num">02</span></a></div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHASE 2 — RESEARCH
+══════════════════════════════════════════ -->
+<section id="ph2" class="phase darker" data-phase="2">
+  <div class="ph-num">02</div>
+  <div class="ph-layout flip">
+    <div class="rv-l">
+      <div class="vcard">
+        <div class="vc-label">ATOMIC LATTICE — LLZO SOLID ELECTROLYTE</div>
+        <canvas id="cvLattice" class="c-lattice"></canvas>
+        <div class="vc-badge green">NANO-SCALE STRUCTURE</div>
+      </div>
+    </div>
+    <div class="rv-r">
+      <div class="ph-tag">PHASE 02</div>
+      <h2 class="ph-title">RESEARCH &amp;<br/><span>ANALYSIS</span></h2>
+      <div class="ph-stat">
+        <div class="pst-label">KEY FINDING</div>
+        <div class="pst-value">&gt;10⁻³ S/cm</div>
+        <div class="pst-note">LLZO solid electrolyte ionic conductivity — matches liquid at room temp</div>
+      </div>
+      <div class="bullets">
+        <div class="bi"><span class="bi-icon">🔬</span><div><span class="bi-kw">SOLID-STATE ELECTROLYTES</span><span class="bi-desc">Non-flammable ceramic replaces liquid — stops dendrites at the source</span></div></div>
+        <div class="bi"><span class="bi-icon">⚛️</span><div><span class="bi-kw">NANO-ELECTRODE STRUCTURES</span><span class="bi-desc">Sub-50nm particles massively increase surface area for faster ion exchange</span></div></div>
+        <div class="bi"><span class="bi-icon">📚</span><div><span class="bi-kw">120+ PUBLICATIONS REVIEWED</span><span class="bi-desc">DFT + Molecular Dynamics models validated against peer-reviewed literature</span></div></div>
+      </div>
+      <div class="tag-row">
+        <span class="tag">SSE</span><span class="tag">LLZO</span><span class="tag">Li₇La₃Zr₂O₁₂</span>
+        <span class="tag">PVDF</span><span class="tag">DFT</span><span class="tag">Na-β-Alumina</span>
+      </div>
+    </div>
+  </div>
+  <div class="npi"><div class="npi-line"></div><a href="#ph3" class="npi-btn"><span>NEXT: CONCEPT DEVELOPMENT</span><span class="npi-arrow">→</span><span class="npi-num">03</span></a></div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHASE 3 — CONCEPT
+══════════════════════════════════════════ -->
+<section id="ph3" class="phase dark" data-phase="3">
+  <div class="ph-grid"></div>
+  <div class="ph-num">03</div>
+  <div class="ph-layout">
+    <div class="rv-l">
+      <div class="ph-tag">PHASE 03</div>
+      <h2 class="ph-title">CONCEPT<br/><span>DEVELOPMENT</span></h2>
+      <div class="ph-stat">
+        <div class="pst-label">SEI LAYER TARGET</div>
+        <div class="pst-value">&lt; 20 nm</div>
+        <div class="pst-note">Engineered interface — minimal resistance, maximum ion throughput</div>
+      </div>
+      <div class="bullets">
+        <div class="bi"><span class="bi-icon">⚛️</span><div><span class="bi-kw">ATOMIC-SCALE ENGINEERING</span><span class="bi-desc">We control the electrode surface atom-by-atom — down to Ångström level precision</span></div></div>
+        <div class="bi"><span class="bi-icon">🛡️</span><div><span class="bi-kw">ENGINEERED SEI LAYER</span><span class="bi-desc">Stable protective coating prevents side reactions and locks out dendrite growth</span></div></div>
+        <div class="bi"><span class="bi-icon">↔️</span><div><span class="bi-kw">ION TRANSPORT HIGHWAYS</span><span class="bi-desc">Nano-porous channels guide Li⁺ ions at high speed — like expressways through the cell</span></div></div>
+      </div>
+    </div>
+    <div class="rv-r">
+      <div class="vcard">
+        <div class="vc-label">ION TRANSPORT — REAL-TIME ANIMATION</div>
+        <canvas id="cvIon" class="c-ion"></canvas>
+        <div class="ion-leg">
+          <div class="il"><span class="il-dot p"></span>Li⁺ Cation (positive)</div>
+          <div class="il"><span class="il-dot n"></span>Anion (negative)</div>
+        </div>
+      </div>
+      <div class="vcard">
+        <div class="vc-label">SEI LAYER ARCHITECTURE</div>
+        <div class="sei-wrap">
+          <div class="sei-l" style="color:#00f5ff;background:rgba(0,245,255,.07);border-color:rgba(0,245,255,.25)">① Inorganic Core — Li₂CO₃ · Most stable · Blocks dendrites</div>
+          <div class="sei-l" style="color:#00ff88;background:rgba(0,255,136,.06);border-color:rgba(0,255,136,.2);width:88%">② Mixed Ionic Layer — Conducts ions across the boundary</div>
+          <div class="sei-l" style="color:#44aaff;background:rgba(68,170,255,.06);border-color:rgba(68,170,255,.2);width:72%">③ Organic Shell — ROCO₂Li · Flexible, absorbs stress</div>
+          <div class="sei-l" style="color:#2266cc;background:rgba(34,102,204,.06);border-color:rgba(34,102,204,.2);width:55%">④ Electrolyte Interface — &lt; 20 nm total thickness</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="npi"><div class="npi-line"></div><a href="#ph4" class="npi-btn"><span>NEXT: SYSTEM DESIGN</span><span class="npi-arrow">→</span><span class="npi-num">04</span></a></div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHASE 4 — SYSTEM DESIGN
+══════════════════════════════════════════ -->
+<section id="ph4" class="phase darker" data-phase="4">
+  <div class="ph-num">04</div>
+  <div class="ph-layout flip">
+    <div class="rv-l">
+      <div class="vcard">
+        <div class="vc-label">BATTERY STACK ARCHITECTURE</div>
+        <svg class="sys-svg" viewBox="0 0 320 290" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ff3d6b" stop-opacity=".35"/><stop offset="100%" stop-color="#ff3d6b00"/></linearGradient>
+            <linearGradient id="ag" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00f5ff" stop-opacity=".35"/><stop offset="100%" stop-color="#00f5ff00"/></linearGradient>
+          </defs>
+          <rect x="8" y="18" width="296" height="18" rx="3" fill="url(#cg)" stroke="#ff3d6b" stroke-width=".8"/>
+          <text x="18" y="31" font-family="Share Tech Mono" font-size="8.5" fill="#ff3d6b">CATHODE COLLECTOR (Aluminium)</text>
+          <rect x="8" y="40" width="296" height="38" rx="3" fill="#ff3d6b0d" stroke="#ff3d6b" stroke-width=".8"/>
+          <text x="18" y="55" font-family="Share Tech Mono" font-size="8.5" fill="#ff3d6b">CATHODE — LiNi₀.₈Mn₀.₁Co₀.₁O₂ (NMC 811)</text>
+          <text x="18" y="70" font-family="Share Tech Mono" font-size="7.5" fill="#ff3d6b77">High voltage 4.4V · Nano-coated particles</text>
+          <rect x="8" y="82" width="296" height="46" rx="3" fill="#00f5ff07" stroke="#00f5ff" stroke-width="1.2"/>
+          <text x="18" y="97" font-family="Share Tech Mono" font-size="8.5" fill="#00f5ff">SOLID-STATE ELECTROLYTE — LLZO</text>
+          <text x="18" y="111" font-family="Share Tech Mono" font-size="7.5" fill="#00f5ff66">Li₇La₃Zr₂O₁₂ · σ &gt; 10⁻³ S/cm · Non-flammable</text>
+          <text x="18" y="122" font-family="Share Tech Mono" font-size="7.5" fill="#00f5ff44">800μm thick · Dendrite-blocking ceramic</text>
+          <rect x="8" y="132" width="296" height="14" rx="2" fill="#00ff8818" stroke="#00ff88" stroke-width=".7" stroke-dasharray="3,2"/>
+          <text x="18" y="143" font-family="Share Tech Mono" font-size="7.5" fill="#00ff88">SEI INTERFACE LAYER — Engineered · &lt; 20nm</text>
+          <rect x="8" y="150" width="296" height="38" rx="3" fill="#00f5ff0d" stroke="#00f5ff" stroke-width=".8"/>
+          <text x="18" y="165" font-family="Share Tech Mono" font-size="8.5" fill="#00f5ff">ANODE — Lithium Metal / Silicon Composite</text>
+          <text x="18" y="178" font-family="Share Tech Mono" font-size="7.5" fill="#00f5ff77">3860 mAh/g specific capacity · Nano-structured</text>
+          <rect x="8" y="192" width="296" height="18" rx="3" fill="url(#ag)" stroke="#00f5ff" stroke-width=".8"/>
+          <text x="18" y="205" font-family="Share Tech Mono" font-size="8.5" fill="#00f5ff">ANODE COLLECTOR (Copper)</text>
+          <!-- Ion flow arrow -->
+          <path d="M298 46 Q312 115 298 158" stroke="#00ff88" stroke-width="1.2" fill="none" stroke-dasharray="4,3"/>
+          <polygon points="293,154 298,164 303,154" fill="#00ff88"/>
+          <text x="236" y="240" font-family="Share Tech Mono" font-size="7.5" fill="#00ff8877">ION FLOW ↑</text>
+          <!-- Specs -->
+          <text x="8" y="228" font-family="Share Tech Mono" font-size="7.5" fill="#ffffff33">ENERGY DENSITY: 450 Wh/kg</text>
+          <text x="8" y="241" font-family="Share Tech Mono" font-size="7.5" fill="#ffffff33">POWER DENSITY: 1200 W/kg</text>
+          <text x="8" y="254" font-family="Share Tech Mono" font-size="7.5" fill="#ffffff33">TEMP RANGE: −20°C to +80°C</text>
+          <text x="8" y="267" font-family="Share Tech Mono" font-size="7.5" fill="#ffffff33">CYCLE TARGET: 5000+ · CE &gt; 99.9%</text>
+        </svg>
+      </div>
+    </div>
+    <div class="rv-r">
+      <div class="ph-tag">PHASE 04</div>
+      <h2 class="ph-title">SYSTEM<br/><span>DESIGN</span></h2>
+      <div class="ph-stat">
+        <div class="pst-label">ENERGY TARGET</div>
+        <div class="pst-value">450 Wh/kg</div>
+        <div class="pst-note">1.8× better than best commercial Li-Ion cells today</div>
+      </div>
+      <div class="bullets">
+        <div class="bi"><span class="bi-icon">🧪</span><div><span class="bi-kw">MATERIAL SELECTION</span><span class="bi-desc">LLZO electrolyte · NMC-811 cathode · Lithium-metal &amp; nano-silicon anode</span></div></div>
+        <div class="bi"><span class="bi-icon">💻</span><div><span class="bi-kw">SIMULATION TOOLS</span><span class="bi-desc">DFT (quantum chemistry) + FEA (structural) + coupled multiphysics solver</span></div></div>
+        <div class="bi"><span class="bi-icon">📐</span><div><span class="bi-kw">SAFETY PARAMETERS</span><span class="bi-desc">UN38.3 transport standard · IEC 62133 safety · Zero flammable materials</span></div></div>
+      </div>
+      <div class="mpills">
+        <div class="mpill"><span class="mpill-val">DFT</span><div class="mpill-lbl">Quantum simulation</div></div>
+        <div class="mpill"><span class="mpill-val">FEA</span><div class="mpill-lbl">Structural analysis</div></div>
+        <div class="mpill"><span class="mpill-val">MD</span><div class="mpill-lbl">Molecular dynamics</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="npi"><div class="npi-line"></div><a href="#ph5" class="npi-btn"><span>NEXT: SIMULATION</span><span class="npi-arrow">→</span><span class="npi-num">05</span></a></div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHASE 5 — SIMULATION
+══════════════════════════════════════════ -->
+<section id="ph5" class="phase dark" data-phase="5">
+  <div class="ph-grid"></div>
+  <div class="ph-num">05</div>
+  <div class="ph-layout">
+    <div class="rv-l">
+      <div class="ph-tag">PHASE 05</div>
+      <h2 class="ph-title">DEVELOPMENT &amp;<br/><span>SIMULATION</span></h2>
+      <div class="ph-stat green-stat">
+        <div class="pst-label">DEGRADATION RESULT</div>
+        <div class="pst-value green-v">&lt; 15% FADE</div>
+        <div class="pst-note">Capacity retention after full 5,000-cycle simulation run</div>
+      </div>
+      <div class="bullets">
+        <div class="bi"><span class="bi-icon">📊</span><div><span class="bi-kw">MULTIPHYSICS MODEL</span><span class="bi-desc">Thermal + electrochemical + mechanical stress — all simulated together simultaneously</span></div></div>
+        <div class="bi"><span class="bi-icon">🔄</span><div><span class="bi-kw">5,000 CYCLE SIMULATION</span><span class="bi-desc">SEI growth model confirms &lt;15% fade — vs 60%+ fade for Li-Ion at same cycles</span></div></div>
+        <div class="bi"><span class="bi-icon">🌡️</span><div><span class="bi-kw">THERMAL SAFETY CONFIRMED</span><span class="bi-desc">Stable to 300°C — solid ceramic electrolyte eliminates flammable liquid entirely</span></div></div>
+      </div>
+    </div>
+    <div class="rv-r">
+      <div class="vcard">
+        <div class="vc-label">CAPACITY vs CYCLES — DEGRADATION MODEL</div>
+        <canvas id="cvCycle" class="c-cycle"></canvas>
+      </div>
+      <div class="vcard">
+        <div class="vc-label">ENERGY DENSITY — TECHNOLOGY COMPARISON (Wh/kg)</div>
+        <canvas id="cvEnergy" class="c-energy"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="npi"><div class="npi-line"></div><a href="#ph6" class="npi-btn"><span>NEXT: EVALUATION</span><span class="npi-arrow">→</span><span class="npi-num">06</span></a></div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHASE 6 — EVALUATION
+══════════════════════════════════════════ -->
+<section id="ph6" class="phase darker" data-phase="6">
+  <div class="ph-num">06</div>
+  <div class="ph-layout flip">
+    <div class="rv-l">
+      <div class="vcard">
+        <div class="vc-label">PERFORMANCE BENCHMARK — ATOMIC ENDURANCE vs Li-ION</div>
+        <canvas id="cvRadar" class="c-radar"></canvas>
+      </div>
+    </div>
+    <div class="rv-r">
+      <div class="ph-tag">PHASE 06</div>
+      <h2 class="ph-title">PERFORMANCE<br/><span>EVALUATION</span></h2>
+      <div class="ph-stat green-stat">
+        <div class="pst-label">CHARGE EFFICIENCY</div>
+        <div class="pst-value green-v">99.95% CE</div>
+        <div class="pst-note">Near-perfect efficiency — UN38.3 &amp; IEC 62133 safety standards met</div>
+      </div>
+      <div class="bullets">
+        <div class="bi"><span class="bi-icon">📈</span><div><span class="bi-kw">vs Li-ION BASELINE</span><span class="bi-desc">10× longer life · 1.8× more energy · 3× higher power output</span></div></div>
+        <div class="bi"><span class="bi-icon">✅</span><div><span class="bi-kw">SAFETY CERTIFIED</span><span class="bi-desc">Zero thermal runaway by design — no flammable materials, no pressure build-up</span></div></div>
+        <div class="bi"><span class="bi-icon">🔬</span><div><span class="bi-kw">THERMODYNAMIC VALIDATION</span><span class="bi-desc">Free energy −4.2 eV · All ΔG &lt; 0 — reactions are thermodynamically stable</span></div></div>
+      </div>
+      <div class="perf-grid">
+        <div class="pcard"><div class="pcard-val green">450</div><div class="pcard-unit">Wh/kg</div><div class="pcard-name">Energy Density</div></div>
+        <div class="pcard"><div class="pcard-val blue">5000+</div><div class="pcard-unit">Cycles</div><div class="pcard-name">Cycle Life</div></div>
+        <div class="pcard"><div class="pcard-val green">99.95%</div><div class="pcard-unit">CE</div><div class="pcard-name">Charge Efficiency</div></div>
+        <div class="pcard"><div class="pcard-val yellow">300°C</div><div class="pcard-unit">Stable</div><div class="pcard-name">Thermal Limit</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="npi"><div class="npi-line"></div><a href="#ph7" class="npi-btn"><span>NEXT: FINAL OUTCOME</span><span class="npi-arrow">→</span><span class="npi-num">07</span></a></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     NDAB — NANO DIAMOND ATOMIC BATTERY
+══════════════════════════════════════════ -->
+
+<a id="ndab" aria-hidden="true" style="display:block;height:0;position:relative;top:-80px;visibility:hidden"></a>
+<section id="ph7" data-phase="7" class="ndab-sec">
+  <div class="ndab-inner">
+
+    <!-- HEADER -->
+    <div class="rv-u">
+      <div class="ndab-ph-tag">SPECIAL RESEARCH MODULE · NUCLEAR PHYSICS</div>
+      <h2 class="ndab-main-title">NANO-DIAMOND<br/><span>ATOMIC BATTERY</span></h2>
+      <p class="ndab-sub">BETAVOLTAIC ENERGY CONVERSION · HARNESSING NUCLEAR WASTE FOR CENTURIES OF CLEAN POWER</p>
+
+      <!-- CRITICAL CLARIFICATION BANNER -->
+      <div class="ndab-clarify">
+        <div class="ndab-clarify-icon">⚠️</div>
+        <div class="ndab-clarify-text">
+          <strong>Important Clarification — Two Different Technologies:</strong> 
+          <strong>Solid-state batteries</strong> are an improved type of <em>chemical</em> battery — they replace the liquid electrolyte with a solid material, but still run on chemical reactions (ion movement). <strong>Atomic (nuclear) batteries</strong> are completely different — they generate electricity directly from <em>nuclear decay</em>, with no chemical reactions involved. They do not charge and discharge; they produce a continuous trickle of power for decades or centuries.
+        </div>
+      </div>
+    </div>
+
+    <!-- ① INTRODUCTION -->
+    <div id="ph8"  data-phase="8" class="ndab-sh rv-u">
+      <div class="ndab-sh-num">01</div>
+      <div class="ndab-sh-title">INTRODUCTION TO <span>ATOMIC BATTERIES</span></div>
+    </div>
+    <div class="ndab-2col rv-u">
+      <div>
+        <div class="ndab-card">
+          <div class="ndab-card-icon">⚛️</div>
+          <div class="ndab-card-title">WHAT IS AN ATOMIC (NUCLEAR) BATTERY?</div>
+          <div class="ndab-card-body">
+            An atomic battery, also called a <strong>nuclear battery</strong> or <strong>betavoltaic cell</strong>, is a device that converts energy released by <span class="kterm">nuclear radioactive decay</span> directly into electricity. Unlike a regular battery, it never needs recharging — the nuclear isotope inside continuously releases particles that are captured and turned into usable current.<br/><br/>
+            The energy source is <strong>nuclear</strong>, not chemical. This is the key distinction. A lithium battery stores chemical potential energy between its anode and cathode. An atomic battery harvests the kinetic energy of particles flying out of a decaying atomic nucleus.
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="ndab-card blue">
+          <div class="ndab-card-icon">🔋</div>
+          <div class="ndab-card-title">HOW IT DIFFERS FROM LITHIUM & SOLID-STATE BATTERIES</div>
+          <div class="ndab-card-body">
+            <strong>Lithium-ion batteries</strong> use a reversible electrochemical reaction — lithium ions moving between electrodes through a liquid electrolyte. They degrade over hundreds of cycles.<br/><br/>
+            <strong>Solid-state batteries</strong> (our main project) replace the liquid with a solid electrolyte — still a chemical battery, just safer and more durable.<br/><br/>
+            <strong>Atomic batteries</strong> use <span class="kterm b">nuclear decay</span> — an entirely different physical process. There is no chemical reaction, no charging cycle, and no electrolyte. Energy comes from the nucleus of an atom itself.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ndab-divider" style="margin:36px 0 10px"></div>
+
+    <!-- ② BACKGROUND & MOTIVATION -->
+    <div id="ph9"  data-phase="9" class="ndab-sh rv-u">
+      <div class="ndab-sh-num">02</div>
+      <div class="ndab-sh-title">BACKGROUND &amp; <span>MOTIVATION</span></div>
+    </div>
+    <div class="ndab-2col trio rv-u">
+      <div class="ndab-card">
+        <div class="ndab-card-icon">🌐</div>
+        <div class="ndab-card-title">THE ENERGY GAP PROBLEM</div>
+        <div class="ndab-card-body">Modern society has a critical shortage of <strong>"fit-and-forget"</strong> power — energy that works continuously for years with zero maintenance. Chemical batteries fail in extreme environments (deep ocean, outer space, inside the human body) and require frequent replacement. Medical implants, interstellar probes, and ocean-floor sensors all need something radically different.</div>
+      </div>
+      <div class="ndab-card yellow">
+        <div class="ndab-card-icon">☢️</div>
+        <div class="ndab-card-title">NUCLEAR WASTE AS A RESOURCE</div>
+        <div class="ndab-card-body">Nuclear power plants produce large amounts of <span class="kterm y">Carbon-14 (C-14)</span> inside their graphite reactor blocks. Currently, this radioactive waste is treated as a hazardous liability — expensive to store safely for thousands of years. NDAB technology proposes to <strong>recycle this waste</strong> into high-value, long-life power cells, turning a problem into a resource.</div>
+      </div>
+      <div class="ndab-card blue">
+        <div class="ndab-card-icon">♻️</div>
+        <div class="ndab-card-title">CARBON-14 RECOVERY CONCEPT</div>
+        <div class="ndab-card-body">Tonnes of <span class="kterm b">C-14</span> sit inside decommissioned nuclear reactor graphite blocks. NDAB research shows it is possible to chemically extract this C-14, convert it to a gas, and then use it to grow a radioactive diamond via <span class="kterm b">Chemical Vapor Deposition (CVD)</span>. The result: nuclear waste becomes the fuel for a century-long battery.</div>
+      </div>
+    </div>
+
+    <div class="ndab-card rv-u" style="margin-top:16px;border-color:rgba(168,85,247,.3)">
+      <div class="ndab-card-icon">🚀</div>
+      <div class="ndab-card-title">FUTURE RESILIENCE — WHY THIS MATTERS</div>
+      <div class="ndab-card-body">
+        The Voyager 1 and 2 spacecraft use <span class="kterm">Plutonium-238 RTGs</span> (Radioisotope Thermoelectric Generators) for power — these are bulky, generate significant heat, and use scarce plutonium. NDABs offer a compelling alternative: <strong>solid-state conversion with no moving parts</strong>, highly scalable architecture, operation at absolute zero temperature, and a far better mass-to-power ratio. The goal is enabling mission-critical electronics — in deep space, medical implants, and remote sensing — <em>without ever worrying about power depletion</em>.
+      </div>
+    </div>
+
+    <div class="ndab-divider" style="margin:36px 0 10px"></div>
+
+    <!-- ③ WORKING PRINCIPLE -->
+    <div id="ph10"  data-phase="10" class="ndab-sh rv-u">
+      <div class="ndab-sh-num">03</div>
+      <div class="ndab-sh-title">WORKING PRINCIPLE — <span>HOW IT GENERATES ELECTRICITY</span></div>
+    </div>
+
+    <div class="ndab-eq rv-u">
+      <div class="ndab-eq-label">THE FUNDAMENTAL NUCLEAR EQUATION</div>
+      <div class="ndab-eq-formula">¹⁴C  →  ¹⁴N  +  β⁻  +  v̄ₑ  +  156 keV</div>
+      <div class="ndab-eq-note">Carbon-14 decays into Nitrogen-14, releasing a <strong>beta particle</strong> (fast electron), an anti-neutrino, and 156 keV of kinetic energy — this kinetic energy is what the battery captures.</div>
+    </div>
+
+    <div class="ndab-2col rv-u" style="margin-top:20px">
+      <div>
+        <p style="font-family:var(--font-body);font-size:14px;color:var(--muted);margin-bottom:18px;line-height:1.65">
+          Unlike standard batteries that use chemical reactions, NDABs use a process called <span class="kterm">Kinetic Ionization</span>. Here is the step-by-step mechanism:
+        </p>
+        <div class="ndab-steps">
+          <div class="ndab-step">
+            <div class="ndab-step-num">1</div>
+            <div class="ndab-step-content">
+              <div class="ndab-step-title">BETA DECAY</div>
+              <div class="ndab-step-desc">The Carbon-14 nucleus is <strong>radioactively unstable</strong>. Over time, a neutron inside its nucleus converts into a proton, turning C-14 into Nitrogen-14. In doing so, it ejects a <span class="kterm b">beta particle</span> — a high-speed electron — at nearly the speed of light.</div>
+            </div>
+          </div>
+          <div class="ndab-step">
+            <div class="ndab-step-num">2</div>
+            <div class="ndab-step-content">
+              <div class="ndab-step-title">HIGH-SPEED ELECTRON ENTERS THE DIAMOND</div>
+              <div class="ndab-step-desc">This beta particle (electron) flies outward from the C-14 source and enters the surrounding <strong>diamond semiconductor lattice</strong> with ~156 keV of kinetic energy — far more than enough to disturb the crystal structure.</div>
+            </div>
+          </div>
+          <div class="ndab-step">
+            <div class="ndab-step-num">3</div>
+            <div class="ndab-step-content">
+              <div class="ndab-step-title">INELASTIC COLLISIONS WITH DIAMOND LATTICE</div>
+              <div class="ndab-step-desc">The fast electron undergoes <span class="kterm">inelastic collisions</span> with the carbon atoms in the diamond lattice. "Inelastic" means energy is transferred — the electron slows down and deposits energy into the crystal as it moves through it.</div>
+            </div>
+          </div>
+          <div class="ndab-step">
+            <div class="ndab-step-num">4</div>
+            <div class="ndab-step-content">
+              <div class="ndab-step-title">CREATION OF ELECTRON-HOLE PAIRS</div>
+              <div class="ndab-step-desc">The deposited energy <strong>knocks valence electrons</strong> out of their bonding positions in the diamond crystal and promotes them into the conduction band. This creates <span class="kterm">electron-hole pairs</span> — free electrons (negative) and the vacancies they leave behind (positive "holes").</div>
+            </div>
+          </div>
+          <div class="ndab-step">
+            <div class="ndab-step-num">5</div>
+            <div class="ndab-step-content">
+              <div class="ndab-step-title">P-N JUNCTION SEPARATES THE CHARGES</div>
+              <div class="ndab-step-desc">A built-in <span class="kterm b">P-N junction</span> (a boundary between p-type and n-type semiconductor regions, exactly like in a solar cell) creates an internal electric field that <strong>sweeps electrons one way and holes the other</strong>, preventing them from recombining.</div>
+            </div>
+          </div>
+          <div class="ndab-step">
+            <div class="ndab-step-num">6</div>
+            <div class="ndab-step-content">
+              <div class="ndab-step-title">CURRENT COLLECTION = ELECTRICITY</div>
+              <div class="ndab-step-desc">The separated charges flow to metal electrodes on each side of the diamond, creating a continuous <span class="kterm g">direct current (DC)</span>. As long as C-14 is decaying (half-life: ~5,730 years), current flows. No charging needed — ever.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="ndab-diag">
+          <div class="ndab-diag-icon">⚛️→⚡</div>
+          <div class="ndab-diag-label">DIAGRAM PLACEHOLDER</div>
+          <div class="ndab-diag-sub">Beta Decay Process:<br/>C-14 nucleus → N-14 + β⁻ particle emission</div>
+        </div>
+        <div class="ndab-diag blue-d">
+          <div class="ndab-diag-icon">💎⚡</div>
+          <div class="ndab-diag-label">DIAGRAM PLACEHOLDER</div>
+          <div class="ndab-diag-sub">Diamond Lattice Interaction:<br/>β⁻ particle → electron-hole pair generation → P-N junction separation → current</div>
+        </div>
+        <div class="ndab-card" style="margin-top:0">
+          <div class="ndab-card-title">KEY PHYSICS TERMS TO KNOW</div>
+          <div class="ndab-card-body" style="display:flex;flex-direction:column;gap:8px;font-size:13px">
+            <div><span class="kterm">Beta Particle (β⁻)</span> — a high-speed electron ejected from an unstable nucleus during beta-minus decay.</div>
+            <div><span class="kterm b">Conduction Band</span> — the energy level where electrons are free to move and conduct electricity.</div>
+            <div><span class="kterm g">Valence Band</span> — the lower energy level where electrons are bound to atoms.</div>
+            <div><span class="kterm b">Electron-Hole Pair</span> — created when a high-energy particle kicks an electron from the valence band to the conduction band, leaving a positive "hole" behind.</div>
+            <div><span class="kterm">P-N Junction</span> — the interface between p-type (holes majority) and n-type (electrons majority) semiconductor regions that creates an internal electric field.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ndab-divider" style="margin:36px 0 10px"></div>
+
+    <!-- ④ DIAMOND MATERIAL -->
+    <div id="ph11"  data-phase="11" class="ndab-sh rv-u">
+      <div class="ndab-sh-num">04</div>
+      <div class="ndab-sh-title">DIAMOND MATERIAL — <span>WHY DIAMOND?</span></div>
+    </div>
+    <div class="ndab-2col rv-u">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="ndab-card blue">
+          <div class="ndab-card-icon">💎</div>
+          <div class="ndab-card-title">WIDE BANDGAP SEMICONDUCTOR — 5.5 eV</div>
+          <div class="ndab-card-body">
+            Diamond has a <span class="kterm b">bandgap of 5.5 eV</span> — the energy gap between its valence and conduction bands. This is significantly larger than silicon (1.1 eV) or germanium (0.67 eV).<br/><br/>
+            <strong>Why does this matter?</strong> High-energy beta particles (156 keV) can create many more electron-hole pairs in a wide-bandgap material before losing all their energy — meaning <strong>more electricity per beta particle</strong>. Additionally, a wider bandgap means far fewer thermally-generated electron-hole pairs (which would create noise/leakage current), so the signal is much cleaner.
+          </div>
+        </div>
+        <div class="ndab-card green">
+          <div class="ndab-card-icon">🌡️</div>
+          <div class="ndab-card-title">UNMATCHED THERMAL CONDUCTIVITY</div>
+          <div class="ndab-card-body">Diamond conducts heat better than any other material on Earth — about <strong>5× better than copper</strong>. When the C-14 source continuously emits beta particles, some energy is inevitably lost as heat. Diamond dissipates this heat instantly and efficiently, ensuring the battery remains thermally stable under <span class="kterm g">continuous bombardment</span> for decades without degrading.</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="ndab-card">
+          <div class="ndab-card-icon">🛡️</div>
+          <div class="ndab-card-title">EXTREME RADIATION RESISTANCE</div>
+          <div class="ndab-card-body">
+            Most semiconductors (like silicon) are quickly <strong>damaged by radiation</strong> — the constant stream of high-energy particles displaces atoms from their crystal lattice, degrading performance over time. Diamond, however, has an exceptionally strong crystal structure that is highly resistant to <span class="kterm">radiation damage</span>. This makes it ideal as both the energy converter and the protective shield simultaneously.
+          </div>
+        </div>
+        <div class="ndab-card yellow">
+          <div class="ndab-card-icon">🔒</div>
+          <div class="ndab-card-title">PHYSICAL STABILITY & HARDNESS</div>
+          <div class="ndab-card-body">Diamond is the <strong>hardest natural substance on Earth</strong> (10 on Mohs scale). Once the radioactive C-14 source is encapsulated inside a diamond shell, it is physically locked in place. The crystal is chemically inert, biologically safe, and does not degrade, corrode, or react with its environment — providing permanent, stable encapsulation.</div>
+        </div>
+        <div class="ndab-diag green-d">
+          <div class="ndab-diag-icon">💎🔬</div>
+          <div class="ndab-diag-label">DIAGRAM PLACEHOLDER</div>
+          <div class="ndab-diag-sub">Battery Structure: C-14 radioactive core → diamond converter layer → P-N junction → electrode contacts</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ndab-stats-row rv-u" style="margin-top:20px">
+      <div class="ndab-stat-pill"><span class="ndab-stat-val b">5.5 eV</span><span class="ndab-stat-label">Diamond Bandgap</span></div>
+      <div class="ndab-stat-pill"><span class="ndab-stat-val g">2,200 W/m·K</span><span class="ndab-stat-label">Thermal Conductivity</span></div>
+      <div class="ndab-stat-pill"><span class="ndab-stat-val y">10 / 10</span><span class="ndab-stat-label">Mohs Hardness</span></div>
+      <div class="ndab-stat-pill"><span class="ndab-stat-val">Very High</span><span class="ndab-stat-label">Radiation Resistance</span></div>
+    </div>
+
+    <div class="ndab-divider" style="margin:36px 0 10px"></div>
+
+    <!-- ⑤ MANUFACTURING PROCESS -->
+    <div id="ph12"  data-phase="12" class="ndab-sh rv-u">
+      <div class="ndab-sh-num">05</div>
+      <div class="ndab-sh-title">MANUFACTURING PROCESS — <span>STEP BY STEP</span></div>
+    </div>
+    <div class="ndab-2col rv-u">
+      <div>
+        <div class="ndab-steps">
+          <div class="ndab-step">
+            <div class="ndab-step-num" style="border-color:var(--yellow);color:var(--yellow);background:rgba(255,215,0,.07)">1</div>
+            <div class="ndab-step-content">
+              <div class="ndab-step-title" style="color:var(--yellow)">STEP 1 — CARBON-14 EXTRACTION FROM NUCLEAR WASTE</div>
+              <div class="ndab-step-desc">Decommissioned nuclear reactor graphite blocks contain C-14 absorbed over decades of operation. The graphite is chemically processed and <strong>heated at high temperatures</strong> to release the radioactive carbon. This step effectively recovers nuclear waste that would otherwise need to be stored for thousands of years.</div>
+            </div>
+          </div>
+          <div class="ndab-step">
+            <div class="ndab-step-num" style="border-color:var(--yellow);color:var(--yellow);background:rgba(255,215,0,.07)">2</div>
+            <div class="ndab-step-content">
+              <div class="ndab-step-title" style="color:var(--yellow)">STEP 2 — CONVERSION INTO GAS PRECURSOR</div>
+              <div class="ndab-step-desc">The extracted C-14 is converted into <span class="kterm y">Carbon-14 methane gas (¹⁴CH₄)</span> or another suitable carbon-bearing gas. This gaseous form is essential for the next stage — it needs to be in a format that can be deposited as a thin film onto a surface.</div>
+            </div>
+          </div>
+          <div class="ndab-step">
+            <div class="ndab-step-num" style="border-color:var(--yellow);color:var(--yellow);background:rgba(255,215,0,.07)">3</div>
+            <div class="ndab-step-content">
+              <div class="ndab-step-title" style="color:var(--yellow)">STEP 3 — CHEMICAL VAPOR DEPOSITION (CVD)</div>
+              <div class="ndab-step-desc"><span class="kterm y">CVD</span> is a process where a gas is broken down by heat or plasma inside a special chamber, and the carbon atoms deposit onto a substrate surface, building up an ultra-dense <strong>diamond layer atom by atom</strong>. Using radioactive C-14 methane gas, a thin layer of radioactive diamond is grown — this becomes the energy source of the battery. CVD creates a crystal with very few defects, maximizing both radiation output and structural integrity.</div>
+            </div>
+          </div>
+          <div class="ndab-step">
+            <div class="ndab-step-num" style="border-color:var(--yellow);color:var(--yellow);background:rgba(255,215,0,.07)">4</div>
+            <div class="ndab-step-content">
+              <div class="ndab-step-title" style="color:var(--yellow)">STEP 4 — NANO-DIAMOND GROWTH AROUND SOURCE</div>
+              <div class="ndab-step-desc">Additional diamond layers (now using normal, non-radioactive carbon gas) are grown around the radioactive core using continued CVD. The result is a <span class="kterm y">nano-diamond structure</span> — a microscopic radioactive diamond core surrounded by multiple protective diamond layers. These layers act as a semiconductor converter (generating electron-hole pairs) as well as part of the shielding.</div>
+            </div>
+          </div>
+          <div class="ndab-step">
+            <div class="ndab-step-num" style="border-color:var(--yellow);color:var(--yellow);background:rgba(255,215,0,.07)">5</div>
+            <div class="ndab-step-content">
+              <div class="ndab-step-title" style="color:var(--yellow)">STEP 5 — ENCAPSULATION WITH NON-RADIOACTIVE DIAMOND</div>
+              <div class="ndab-step-desc">The entire radioactive nano-diamond assembly is <strong>fully encased</strong> in a thick outer shell of completely non-radioactive synthetic diamond. This final encapsulation is the critical safety step — the hardest material on Earth forms an <span class="kterm g">indestructible radiation shield</span>. No beta particles can escape through this layer. Metal electrodes are then attached to collect the generated current.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="ndab-card yellow">
+          <div class="ndab-card-icon">🔬</div>
+          <div class="ndab-card-title">WHAT IS CVD (CHEMICAL VAPOR DEPOSITION)?</div>
+          <div class="ndab-card-body">
+            CVD is a technique used in semiconductor manufacturing to grow ultra-pure, defect-free material layers. A gas is introduced into a vacuum chamber containing a heated substrate. The gas molecules break apart and the atoms <strong>deposit onto the surface</strong>, slowly building up a crystal one atomic layer at a time.<br/><br/>
+            In NDAB manufacturing, CVD is used to grow <span class="kterm y">synthetic diamond</span> from a carbon-bearing gas. By using C-14 methane gas, the deposited diamond contains radioactive C-14 atoms distributed throughout the crystal — creating a uniformly radioactive diamond energy source.
+          </div>
+        </div>
+        <div class="ndab-card">
+          <div class="ndab-card-icon">🏭</div>
+          <div class="ndab-card-title">PROCESS SUMMARY</div>
+          <div class="ndab-card-body" style="font-size:13px">
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(168,85,247,.1)"><span class="kterm" style="min-width:80px;text-align:center">EXTRACT</span> C-14 from reactor graphite blocks</div>
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(168,85,247,.1)"><span class="kterm b" style="min-width:80px;text-align:center">CONVERT</span> C-14 into radioactive methane gas (¹⁴CH₄)</div>
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(168,85,247,.1)"><span class="kterm y" style="min-width:80px;text-align:center">DEPOSIT</span> CVD grows radioactive diamond layer</div>
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(168,85,247,.1)"><span class="kterm g" style="min-width:80px;text-align:center">GROW</span> Nano-diamond structure formed around core</div>
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 0"><span class="kterm r" style="min-width:80px;text-align:center">SEAL</span> Non-radioactive diamond encapsulation applied</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ndab-divider" style="margin:36px 0 10px"></div>
+
+    <!-- ⑥ SAFETY -->
+    <div id="ph13"  data-phase="13" class="ndab-sh rv-u">
+      <div class="ndab-sh-num">06</div>
+      <div class="ndab-sh-title">SAFETY EXPLANATION — <span>IS IT DANGEROUS?</span></div>
+    </div>
+    <div class="ndab-2col rv-u">
+      <div class="ndab-card green">
+        <div class="ndab-card-icon">🛡️</div>
+        <div class="ndab-card-title">RADIATION FULLY CONTAINED IN DIAMOND</div>
+        <div class="ndab-card-body">
+          Carbon-14 is a <span class="kterm g">beta emitter</span>. Beta radiation (electrons) has very short range in solid materials — a few millimeters of plastic or glass can stop it entirely. Diamond stops beta particles far more effectively.<br/><br/>
+          The multi-layer diamond encapsulation ensures that <strong>100% of the beta radiation is absorbed</strong> inside the diamond crystal (where it generates electricity) before it can reach the outer surface. There is <em>no leakage</em>. The device is self-shielding by design — the very material converting the radiation into electricity is simultaneously blocking it from escaping.
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="ndab-card blue">
+          <div class="ndab-card-icon">📏</div>
+          <div class="ndab-card-title">SAFER THAN YOUR OWN BODY</div>
+          <div class="ndab-card-body">Laboratory measurements show that the exterior radiation level of a packaged NDAB is <strong>lower than the natural radioactivity already present inside the human body</strong>. Every human body contains a small amount of C-14 (from atmospheric sources) and emits a tiny amount of radiation naturally. An NDAB on your skin exposes you to <em>less radiation than you are already emitting yourself</em>.</div>
+        </div>
+        <div class="ndab-card">
+          <div class="ndab-card-icon">🏥</div>
+          <div class="ndab-card-title">SUITABLE FOR MEDICAL USE</div>
+          <div class="ndab-card-body">Because the radiation is fully contained and the exterior dose is negligible, NDABs are considered safe enough for <span class="kterm">permanent medical implants</span> — such as pacemakers. They could eliminate the need for surgical replacement of implant batteries every 5–10 years. The diamond is also biologically inert (the body does not react to it).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ndab-badges rv-u" style="margin-top:16px">
+      <div class="ndab-badge safe"><div class="ndab-badge-dot"></div> NO RADIATION LEAKAGE</div>
+      <div class="ndab-badge safe"><div class="ndab-badge-dot"></div> BETA PARTICLES FULLY ABSORBED INTERNALLY</div>
+      <div class="ndab-badge info"><div class="ndab-badge-dot"></div> SAFER THAN NATURAL BACKGROUND RADIATION</div>
+      <div class="ndab-badge info"><div class="ndab-badge-dot"></div> DIAMOND IS BIOLOGICALLY INERT</div>
+      <div class="ndab-badge warn"><div class="ndab-badge-dot"></div> APPROVED FOR MEDICAL IMPLANT RESEARCH</div>
+      <div class="ndab-badge safe"><div class="ndab-badge-dot"></div> SOLVES NUCLEAR WASTE STORAGE PROBLEM</div>
+    </div>
+
+    <div class="ndab-divider" style="margin:36px 0 10px"></div>
+
+    <!-- ⑦ PERFORMANCE & CHARACTERISTICS -->
+    <div id="ph14"  data-phase="14" class="ndab-sh rv-u">
+      <div class="ndab-sh-num">07</div>
+      <div class="ndab-sh-title">PERFORMANCE &amp; <span>CHARACTERISTICS</span></div>
+    </div>
+    <div class="ndab-2col rv-u">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="ndab-card">
+          <div class="ndab-card-icon">⏳</div>
+          <div class="ndab-card-title">EXTRAORDINARY LIFESPAN: 100 TO 5,000+ YEARS</div>
+          <div class="ndab-card-body">
+            The lifespan of an NDAB is determined by the <span class="kterm">half-life of Carbon-14: ~5,730 years</span>. This means the battery loses only half its power output after 5,730 years — far beyond any conceivable application requirement. For practical purposes, the battery will outlast any device it is ever installed in.<br/><br/>
+            In real applications, the battery is designed to deliver useful power levels for anywhere from <strong>100 to over 5,000 years</strong>, depending on the amount of C-14 used and the required output level.
+          </div>
+        </div>
+        <div class="ndab-card blue">
+          <div class="ndab-card-icon">🔌</div>
+          <div class="ndab-card-title">LOW POWER OUTPUT — MICROWATTS TO MILLIWATTS</div>
+          <div class="ndab-card-body">
+            The power output of an NDAB is very low — typically in the <span class="kterm b">microwatt (µW) range</span>. This is because nuclear decay is a statistical process — only a small fraction of C-14 atoms decay in any given second, and not all the energy is captured as electricity.<br/><br/>
+            <strong>This is not a weakness — it is the correct tool for the right job.</strong> Devices like pacemakers, deep-space sensors, and environmental monitors require tiny but continuous power. They don't need the high current of a phone battery; they need <em>reliable, uninterrupted trickle power for decades</em>.
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="ndab-card green">
+          <div class="ndab-card-icon">📈</div>
+          <div class="ndab-card-title">CONSTANT & RELIABLE — NO DEGRADATION</div>
+          <div class="ndab-card-body">
+            Unlike chemical batteries that degrade with each charge-discharge cycle, an NDAB's output is governed purely by radioactive decay — a law of physics that <strong>never changes and never wears out</strong>. The power output follows a smooth, predictable exponential decay curve. There is no sudden failure, no capacity fade, and no cycle limit. The output at year 100 is nearly identical to day one.
+          </div>
+        </div>
+        <div class="ndab-card yellow">
+          <div class="ndab-card-icon">🌡️</div>
+          <div class="ndab-card-title">EXTREME TEMPERATURE OPERATION</div>
+          <div class="ndab-card-body">
+            Chemical batteries are severely limited by temperature. Lithium-ion batteries stop working below −20°C and can catch fire above 60°C. NDABs operate from <span class="kterm y">−100°C to +150°C</span> without any performance change. Nuclear decay is a nuclear physics process — temperature has <strong>virtually zero effect</strong> on it. This makes NDABs ideal for deep space (−270°C) and high-temperature industrial environments alike.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ndab-divider" style="margin:36px 0 10px"></div>
+
+    <!-- ⑧ ENERGY DENSITY & COMPARISON -->
+    <div class="ndab-sh rv-u">
+      <div class="ndab-sh-num">08</div>
+      <div class="ndab-sh-title">ENERGY DENSITY &amp; <span>COMPARISON</span></div>
+    </div>
+    <div class="ndab-card blue rv-u" style="margin-bottom:18px">
+      <div class="ndab-card-icon">⚡</div>
+      <div class="ndab-card-title">WHY NUCLEAR ENERGY DENSITY IS VASTLY HIGHER THAN CHEMICAL</div>
+      <div class="ndab-card-body">
+        The energy stored in a chemical bond (like those in a lithium battery) comes from the rearrangement of <strong>electrons in outer atomic shells</strong> — with energy scales on the order of a few <span class="kterm b">electron-volts (eV)</span> per reaction.<br/><br/>
+        The energy released in nuclear decay comes from forces operating inside the <strong>atomic nucleus itself</strong> — forces that are roughly <em>one million times stronger</em> than chemical bonds. A single Carbon-14 beta decay releases <span class="kterm b">156,000 eV (156 keV)</span> — compared to the few eV from a single chemical reaction. This is why nuclear fuels can store <strong>millions of times more energy per kilogram</strong> than chemical fuels. However, because the decay rate is very slow and not all energy is captured, the <em>actual power output</em> is modest.
+      </div>
+    </div>
+
+    <div class="rv-u" style="overflow-x:auto">
+      <table class="ndab-table">
+        <thead>
+          <tr>
+            <th>PARAMETER</th>
+            <th>LITHIUM-ION BATTERY</th>
+            <th>ATOMIC BATTERY (NDAB)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Energy Source</td>
+            <td>Chemical reactions (electron rearrangement)</td>
+            <td class="hi">Nuclear decay (nuclear force release)</td>
+          </tr>
+          <tr>
+            <td>Lifespan</td>
+            <td class="lo">2 – 5 Years</td>
+            <td class="hi">100 – 5,000+ Years</td>
+          </tr>
+          <tr>
+            <td>Operational Temperature</td>
+            <td class="lo">0°C to 45°C</td>
+            <td class="hi">−100°C to +150°C</td>
+          </tr>
+          <tr>
+            <td>Power Output</td>
+            <td>High (Amps — suitable for phones, cars)</td>
+            <td>Very Low (Micro-Watts — suitable for sensors, implants)</td>
+          </tr>
+          <tr>
+            <td>Reliability</td>
+            <td class="lo">Cyclic degradation — capacity fades with use</td>
+            <td class="hi">Constant / Unstoppable — governed by physics law</td>
+          </tr>
+          <tr>
+            <td>Maintenance Required</td>
+            <td class="lo">Must be replaced every few years</td>
+            <td class="hi">Zero maintenance — ever</td>
+          </tr>
+          <tr>
+            <td>Nuclear Waste Impact</td>
+            <td>None (but mining lithium has environmental cost)</td>
+            <td class="hi">Positive — consumes nuclear waste as fuel</td>
+          </tr>
+          <tr>
+            <td>Safety (Radiation)</td>
+            <td>No radiation; fire risk from thermal runaway</td>
+            <td class="hi">Radiation fully contained; no fire risk</td>
+          </tr>
+          <tr>
+            <td>Application Fit</td>
+            <td>High-power: phones, EVs, laptops</td>
+            <td>Low-power: implants, space probes, remote sensors</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ndab-divider" style="margin:36px 0 10px"></div>
+
+    <!-- ⑨ APPLICATIONS -->
+    <div id="ph15"  data-phase="15" class="ndab-sh rv-u">
+      <div class="ndab-sh-num">09</div>
+      <div class="ndab-sh-title">REAL-WORLD <span>APPLICATIONS</span></div>
+    </div>
+    <div class="ndab-app-grid rv-u">
+      <div class="ndab-app">
+        <div class="ndab-app-icon">❤️</div>
+        <div class="ndab-app-title">MEDICAL IMPLANTS</div>
+        <div class="ndab-app-desc">Lifelong pacemakers, neurostimulators, and drug delivery systems that never need surgical battery replacement. Eliminates multiple surgeries per patient and associated risks. Diamond encapsulation is biologically safe and inert.</div>
+      </div>
+      <div class="ndab-app">
+        <div class="ndab-app-icon">🛸</div>
+        <div class="ndab-app-title">SPACE MISSIONS</div>
+        <div class="ndab-app-desc">Continuous power for small satellites, interstellar probes, and deep space instruments. Works at near absolute zero. No solar panels needed. Outlasts the spacecraft itself. Solid-state with no moving parts — nothing to break in the vacuum of space.</div>
+      </div>
+      <div class="ndab-app">
+        <div class="ndab-app-icon">🌊</div>
+        <div class="ndab-app-title">OCEAN SENSORS</div>
+        <div class="ndab-app-desc">Seismic sensors on the ocean floor for tsunami early-warning systems. Deep ocean pressure and cold temperatures (near 0°C) do not affect the NDAB. Decades of continuous operation with no maintenance possible at 10,000m depth.</div>
+      </div>
+      <div class="ndab-app">
+        <div class="ndab-app-icon">📡</div>
+        <div class="ndab-app-title">REMOTE SYSTEMS</div>
+        <div class="ndab-app-desc">Environmental monitoring stations in remote polar regions, volcanic areas, or disaster zones. Defense systems requiring long-term unattended power. Infrastructure sensors embedded in bridges, pipelines, and buildings for structural health monitoring.</div>
+      </div>
+    </div>
+
+    <div class="ndab-divider" style="margin:36px 0 10px"></div>
+
+  </div><!-- /ndab-inner -->
+</section>
+
+<!-- ══════════════════════════════════════════
+     TEAM
+══════════════════════════════════════════ -->
+<a id="team" aria-hidden="true" style="display:block;height:0;position:relative;top:-80px;visibility:hidden"></a>
+<section id="ph16" data-phase="16" class="team-sec">
+  <div class="team-inner">
+    <div class="team-hdr rv-u">
+      <div class="ph-tag" style="text-align:center;margin-bottom:10px">THE RESEARCH TEAM</div>
+      <div class="team-title">MEET THE<br/><span>TEAM</span></div>
+      <div class="team-sub">Four specialists · One mission · Next-generation energy storage</div>
+    </div>
+
+    <div class="team-grid rv-u">
+
+      <!-- Aryan -->
+      <div class="tc-wrap">
+        <div class="tc">
+          <div class="tc-f">
+            <div class="tc-ava" style="--ava-col:#00f5ff">
+              <span class="tc-ava-ring"></span>
+              <img src="assets/images/aryan.jpg" class="tc-img">
+            </div>
+            <div class="tc-name">Aryan Pillai</div>
+            <div class="tc-role">Project Leader</div>
+            <div class="tc-badge">TEAM LEAD</div>
+          </div>
+
+          <div class="tc-b" style="background:linear-gradient(160deg,var(--card),#021830);--card-col:#00f5ff">
+            <div class="tc-b-icon">🚀</div>
+            <div class="tc-b-name">Aryan Pillai</div>
+            <div class="tc-b-role">Project Leader</div>
+            <div class="tc-b-desc">Coordinates the research workflow, manages timelines, and oversees system-level integration across all battery design phases.</div>
+            <div class="tc-b-skills">
+              <span>Research Design</span>
+              <span>Team Management</span>
+              <span>System Architecture</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anuj -->
+      <div class="tc-wrap">
+        <div class="tc">
+          <div class="tc-f">
+            <div class="tc-ava" style="--ava-col:#00ff88">
+              <span class="tc-ava-ring" style="border-color:#00ff88"></span>
+              <img src="assets/images/anuj.jpg" class="tc-img">
+            </div>
+            <div class="tc-name">Anuj Purbe</div>
+            <div class="tc-role">Web Developer</div>
+            <div class="tc-badge" style="color:var(--green);border-color:rgba(0,255,136,.3)">FRONTEND</div>
+          </div>
+
+          <div class="tc-b" style="background:linear-gradient(160deg,var(--card),#012818);--card-col:#00ff88">
+            <div class="tc-b-icon">💻</div>
+            <div class="tc-b-name" style="color:#00ff88;text-shadow:0 0 16px #00ff88">Anuj Purbe</div>
+            <div class="tc-b-role">Web Developer</div>
+            <div class="tc-b-desc">Built this entire research presentation platform — interactive canvas charts and responsive UI.</div>
+            <div class="tc-b-skills">
+              <span style="color:#00ff88;border-color:rgba(0,255,136,.3)">HTML/CSS/JS</span>
+              <span style="color:#00ff88;border-color:rgba(0,255,136,.3)">Canvas API</span>
+              <span style="color:#00ff88;border-color:rgba(0,255,136,.3)">UI/UX</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rahul -->
+      <div class="tc-wrap">
+        <div class="tc">
+          <div class="tc-f">
+            <div class="tc-ava" style="--ava-col:#a855f7">
+              <span class="tc-ava-ring" style="border-color:#a855f7"></span>
+              <img src="assets/images/rahul.jpg" class="tc-img">
+            </div>
+            <div class="tc-name">Rahul Kushwaha</div>
+            <div class="tc-role">Content Provider</div>
+            <div class="tc-badge" style="color:#a855f7;border-color:rgba(168,85,247,.3)">RESEARCH</div>
+          </div>
+
+          <div class="tc-b" style="background:linear-gradient(160deg,var(--card),#180a28);--card-col:#a855f7">
+            <div class="tc-b-icon">📝</div>
+            <div class="tc-b-name" style="color:#a855f7">Rahul Kushwaha</div>
+            <div class="tc-b-role">Content Provider</div>
+            <div class="tc-b-desc">Compiled research, analyzed publications, and structured the technical narrative.</div>
+            <div class="tc-b-skills">
+              <span style="color:#a855f7">Literature Review</span>
+              <span style="color:#a855f7">Electrochemistry</span>
+              <span style="color:#a855f7">Technical Writing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bharat -->
+      <div class="tc-wrap">
+        <div class="tc">
+          <div class="tc-f">
+            <div class="tc-ava" style="--ava-col:#ffd700">
+              <span class="tc-ava-ring" style="border-color:#ffd700"></span>
+              <img src="assets/images/bharat.jpg" class="tc-img">
+            </div>
+            <div class="tc-name">Bharat</div>
+            <div class="tc-role">Data Analyst</div>
+            <div class="tc-badge" style="color:var(--yellow);border-color:rgba(255,215,0,.3)">ANALYTICS</div>
+          </div>
+
+          <div class="tc-b" style="background:linear-gradient(160deg,var(--card),#201800);--card-col:#ffd700">
+            <div class="tc-b-icon">📊</div>
+            <div class="tc-b-name" style="color:#ffd700">Bharat</div>
+            <div class="tc-b-role">Data Analyst</div>
+            <div class="tc-b-desc">Analyzed simulation data and built performance benchmarks.</div>
+            <div class="tc-b-skills">
+              <span style="color:#ffd700">DFT Analysis</span>
+              <span style="color:#ffd700">Data Modeling</span>
+              <span style="color:#ffd700">Benchmarking</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="ft-orbit">
+    <div class="ft-orb-ring"><div class="ft-orb-dot"></div></div>
+    <div class="ft-orb-ring"><div class="ft-orb-dot"></div></div>
+    <div class="ft-orb-ring"><div class="ft-orb-dot"></div></div>
+    <div class="ft-center">⚡</div>
+  </div>
+  <div class="ft-grid">
+    <div class="ft-col">
+      <div class="ft-logo"><span class="ft-logo-i">⚡</span><span class="ft-logo-t">ATOMIC <span>ENDURANCE</span></span></div>
+      <p class="ft-desc">Next-generation solid-state battery research. Engineered at the atomic scale for maximum energy density, cycle life, and safety.</p>
+      <div class="ft-batt">
+        <div class="ft-batt-body"><div class="ft-batt-fill"></div></div>
+        <div class="ft-batt-tip"></div>
+        <span class="ft-batt-lbl">ENERGY CORE ACTIVE</span>
+      </div>
+    </div>
+    <div class="ft-col">
+      <div class="ft-col-title">WORKFLOW</div>
+      <ul class="ft-links">
+        <li><a href="#ph1"><span class="ft-num">01</span> Problem Identification</a></li>
+        <li><a href="#ph2"><span class="ft-num">02</span> Research &amp; Analysis</a></li>
+        <li><a href="#ph3"><span class="ft-num">03</span> Concept Development</a></li>
+        <li><a href="#ph4"><span class="ft-num">04</span> System Design</a></li>
+        <li><a href="#ph5"><span class="ft-num">05</span> Development &amp; Simulation</a></li>
+        <li><a href="#ph6"><span class="ft-num">06</span> Performance Evaluation</a></li>
+        <li><a href="#ph7"><span class="ft-num">07</span> NDAB</a></li>
+        <li><a href="#ndab" style="color:var(--purple)"><span class="ft-num">☢</span> Nano-Diamond Atomic Battery</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <div class="ft-col-title">THE TEAM</div>
+      <ul class="ft-links">
+        <li><a href="#team"><span class="ft-role">LEAD</span> Aryan Pillai</a></li>
+        <li><a href="#team"><span class="ft-role">DEV</span> Anuj Purbe</a></li>
+        <li><a href="#team"><span class="ft-role">CONTENT</span> Rahul Kushwaha</a></li>
+        <li><a href="#team"><span class="ft-role">DATA</span> Bharat</a></li>
+        <li style="margin-top:8px"><a href="#team" style="color:var(--green)">→ View Full Profiles</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <div class="ft-col-title">TECHNOLOGY</div>
+      <ul class="ft-links">
+        <li class="ft-tech-li"><span class="ft-dot b"></span>Solid-State Electrolytes</li>
+        <li class="ft-tech-li"><span class="ft-dot g"></span>Nano Material Engineering</li>
+        <li class="ft-tech-li"><span class="ft-dot b"></span>DFT / FEA Simulation</li>
+        <li class="ft-tech-li"><span class="ft-dot g"></span>SEI Interface Design</li>
+        <li class="ft-tech-li"><span class="ft-dot b"></span>Multiphysics Modeling</li>
+        <li class="ft-tech-li"><span class="ft-dot g"></span>Data Visualization</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <div class="ft-bt-l"><span class="ft-copy">© 2025 Atomic Endurance Research Project</span><span class="ft-sep">·</span><span class="ft-copy">Academic use only</span></div>
+    <div class="ft-bt-r"><span class="ft-badge">RESEARCH 2025</span><span class="ft-sep">·</span><span class="ft-badge">SOLID-STATE BATTERY SYSTEMS</span></div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT — OPTIMISED
+══════════════════════════════════════════ -->
+<script>
+"use strict";
+
+/* ─── GLOBAL STATE ─── */
+const AE = { liion: true, ae: true, redrawers: {} };
+const DPR = Math.min(window.devicePixelRatio || 1, 2); // cap at 2x for performance
+
+/* ─── HELPERS ─── */
+function setupCanvas(el, cssW, cssH) {
+  el.width  = Math.round(cssW * DPR);
+  el.height = Math.round(cssH * DPR);
+  el.style.width  = cssW + 'px';
+  el.style.height = cssH + 'px';
+  const ctx = el.getContext('2d');
+  ctx.scale(DPR, DPR);
+  return ctx;
+}
+function getSize(el) {
+  return { w: el.clientWidth || 320, h: el.clientHeight || 200 };
+}
+function lerp(a, b, t) { return a + (b - a) * t; }
+function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+/* ══════════════════════════════════════════
+   1. LOADER
+══════════════════════════════════════════ */
+(function() {
+  const fill = document.getElementById('ldFill');
+  const pct  = document.getElementById('ldPct');
+  const msg  = document.getElementById('ldMsg');
+  const el   = document.getElementById('loader');
+  const msgs = ['Loading atomic data…','Compiling DFT model…','Calibrating ion transport…','Running cycle simulation…','Rendering visuals…','Ready.'];
+  let p = 0;
+  document.body.style.overflow = 'hidden';
+  const iv = setInterval(() => {
+    p = Math.min(p + Math.random() * 4 + 2, 100);
+    fill.style.height = p + '%';
+    pct.textContent   = Math.floor(p) + '%';
+    msg.textContent   = msgs[Math.min(Math.floor(p/17), msgs.length-1)];
+    if (p >= 100) {
+      clearInterval(iv);
+      setTimeout(() => {
+        el.classList.add('gone');
+        document.body.style.overflow = '';
+        startAll();
+      }, 500);
+    }
+  }, 50);
+})();
+
+/* ══════════════════════════════════════════
+   2. START ALL — after loader
+══════════════════════════════════════════ */
+function startAll() {
+  initNav();
+  initMobileMenu();
+  initReveal();
+  initSmoothScroll();
+  initBarFills();
+  initDendrite();
+  initLattice();
+  initIon();
+  initCycleChart();
+  initEnergyChart();
+  initRadarChart();
+  initCounters();
+  initOutcomeParticles();
+}
+
+/* ══════════════════════════════════════════
+   3. NAV
+══════════════════════════════════════════ */
+function initNav() {
+  const bar   = document.getElementById('navBar');
+  const steps = document.querySelectorAll('.nav-step');
+  const secs  = document.querySelectorAll('[data-phase]');
+
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY, max = document.body.scrollHeight - window.innerHeight;
+    bar.style.width = (y / max * 100) + '%';
+    secs.forEach(s => {
+      const r = s.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.5 && r.bottom > 0) {
+        const p = s.dataset.phase;
+        steps.forEach(st => st.classList.toggle('active', st.dataset.p === p));
+      }
+    });
+  }, { passive: true });
+}
+
+/* ══════════════════════════════════════════
+   4. MOBILE MENU
+══════════════════════════════════════════ */
+function initMobileMenu() {
+  const btn = document.getElementById('hbg');
+  const nav = document.getElementById('mobNav');
+  const ov  = document.getElementById('mobOver');
+  const cls = document.getElementById('mobClose');
+  const links = document.querySelectorAll('.mob-link');
+  const open  = () => { nav.classList.add('open'); ov.classList.add('open'); btn.classList.add('open'); document.body.style.overflow = 'hidden'; };
+  const close = () => { nav.classList.remove('open'); ov.classList.remove('open'); btn.classList.remove('open'); document.body.style.overflow = ''; };
+  btn.addEventListener('click', open);
+  cls.addEventListener('click', close);
+  ov.addEventListener('click', close);
+  links.forEach(l => l.addEventListener('click', close));
+}
+
+/* ══════════════════════════════════════════
+   5. SCROLL REVEAL
+══════════════════════════════════════════ */
+function initReveal() {
+  const els = document.querySelectorAll('.rv-l,.rv-r,.rv-u');
+  const io  = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+}
+
+/* ══════════════════════════════════════════
+   6. SMOOTH SCROLL
+══════════════════════════════════════════ */
+function initSmoothScroll() {
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+}
+
+/* ══════════════════════════════════════════
+   7. BAR FILLS — trigger on scroll into view
+══════════════════════════════════════════ */
+function initBarFills() {
+  const bars = document.querySelectorAll('.bfill[data-w]');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.dataset.w;
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  bars.forEach(b => io.observe(b));
+}
+
+/* ══════════════════════════════════════════
+   8. DENDRITE — SVG only, no canvas loop
+══════════════════════════════════════════ */
+function initDendrite() {
+  const g = document.getElementById('dg-group');
+  if (!g) return;
+  const cols = ['#ff3d6b','#ff6688','#cc2244'];
+
+  function grow(x, sy, ey, col) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg','polyline');
+    let pts = [`${x},${sy}`], cx = x, cy = sy;
+    while (cy > ey) {
+      cx += (Math.random() - .5) * 13;
+      cy -= Math.random() * 10 + 5;
+      pts.push(`${cx.toFixed(1)},${cy.toFixed(1)}`);
+    }
+    el.setAttribute('points', pts.join(' '));
+    el.setAttribute('fill', 'none');
+    el.setAttribute('stroke', col);
+    el.setAttribute('stroke-width', '1.3');
+    el.setAttribute('opacity', '.85');
+    const len = 200;
+    el.style.strokeDasharray = len;
+    el.style.strokeDashoffset = len;
+    el.style.transition = 'stroke-dashoffset 1.4s ease';
+    g.appendChild(el);
+    requestAnimationFrame(() => { el.style.strokeDashoffset = '0'; });
+    return el;
+  }
+
+  function cycle() {
+    g.innerHTML = '';
+    const n = 5 + Math.floor(Math.random() * 5);
+    for (let i = 0; i < n; i++) {
+      setTimeout(() => {
+        const x = 25 + Math.random() * 270;
+        grow(x, 170, 75 + Math.random() * 55, cols[Math.floor(Math.random() * 3)]);
+        if (Math.random() > .55) grow(x + (Math.random()-.5)*16, 155, 120, cols[0] + '88');
+      }, i * 200);
+    }
+    setTimeout(cycle, 4500);
+  }
+  cycle();
+}
+
+/* ══════════════════════════════════════════
+   9. LATTICE CANVAS — throttled, paused when hidden
+══════════════════════════════════════════ */
+function initLattice() {
+  const canvas = document.getElementById('cvLattice');
+  if (!canvas) return;
+  const W = canvas.clientWidth || 320, H = 220;
+  const ctx = setupCanvas(canvas, W, H);
+  const COLS = 7, ROWS = 6;
+  const atoms = [];
+  for (let r = 0; r <= ROWS; r++) {
+    for (let c = 0; c <= COLS; c++) {
+      atoms.push({
+        bx: 18 + c * (W - 36) / COLS,
+        by: 16 + r * (H - 32) / ROWS,
+        ph: Math.random() * Math.PI * 2,
+        li: Math.random() > .28,
+      });
+    }
+  }
+  let t = 0, raf = null, visible = false;
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    t += .018;
+    atoms.forEach((a, i) => {
+      const ax = a.bx + Math.sin(t + a.ph) * 2;
+      const ay = a.by + Math.cos(t + a.ph) * 2;
+      const col = a.li ? '#00f5ff' : '#00ff88';
+      const r = a.li ? 3.8 : 2.8;
+      // bonds (only right + down)
+      const ri = i + 1;
+      if (ri < atoms.length && (i % (COLS + 1)) < COLS) {
+        const nb = atoms[ri];
+        const bx = nb.bx + Math.sin(t + nb.ph) * 2;
+        const by = nb.by + Math.cos(t + nb.ph) * 2;
+        ctx.strokeStyle = 'rgba(0,245,255,.13)'; ctx.lineWidth = .7;
+        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+      }
+      const di = i + COLS + 1;
+      if (di < atoms.length) {
+        const nb = atoms[di];
+        const bx = nb.bx + Math.sin(t + nb.ph) * 2;
+        const by = nb.by + Math.cos(t + nb.ph) * 2;
+        ctx.strokeStyle = 'rgba(0,245,255,.09)'; ctx.lineWidth = .7;
+        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+      }
+      // glow
+      ctx.beginPath(); ctx.arc(ax, ay, r * 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = col + '30'; ctx.fill();
+      // core
+      ctx.shadowBlur = 6; ctx.shadowColor = col;
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(ax, ay, r, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+    });
+  }
+
+  function loop() { if (visible) { draw(); raf = requestAnimationFrame(loop); } }
+
+  const io = new IntersectionObserver(e => {
+    visible = e[0].isIntersecting;
+    if (visible && !raf) { raf = requestAnimationFrame(loop); }
+    else if (!visible) { cancelAnimationFrame(raf); raf = null; }
+  }, { threshold: 0.1 });
+  io.observe(canvas);
+}
+
+/* ══════════════════════════════════════════
+   10. ION CANVAS — capped 20 particles, paused when hidden
+══════════════════════════════════════════ */
+function initIon() {
+  const canvas = document.getElementById('cvIon');
+  if (!canvas) return;
+  const W = canvas.clientWidth || 320, H = 250;
+  const ctx = setupCanvas(canvas, W, H);
+
+  // Fixed layers
+  const layers = [
+    { y: 0,   h: 44, label: 'CATHODE',               col: 'rgba(255,61,107,.06)',  border: '#ff3d6b' },
+    { y: 44,  h: 160,label: 'SOLID-STATE ELECTROLYTE',col: 'rgba(0,245,255,.04)',   border: '#00f5ff' },
+    { y: 204, h: 14, label: 'SEI',                    col: 'rgba(0,255,136,.08)',   border: '#00ff88' },
+    { y: 218, h: 32, label: 'ANODE',                  col: 'rgba(0,245,255,.06)',   border: '#00f5ff' },
+  ];
+
+  // 20 ions total
+  const ions = Array.from({ length: 20 }, (_, i) => {
+    const cat = i < 13;
+    return {
+      x: 20 + Math.random() * (W - 40),
+      y: cat ? 230 + Math.random() * 18 : 8 + Math.random() * 18,
+      vy: cat ? -(0.5 + Math.random() * .8) : (0.5 + Math.random() * .8),
+      r: cat ? 4 : 3,
+      col: cat ? '#00f5ff' : '#ff3d6b',
+      lbl: cat ? '+' : '−',
+      ph: Math.random() * Math.PI * 2,
+      cat,
+    };
+  });
+
+  let t = 0, raf = null, visible = false;
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    t += .022;
+    layers.forEach(l => {
+      ctx.fillStyle = l.col; ctx.strokeStyle = l.border + '50'; ctx.lineWidth = .8;
+      ctx.fillRect(6, l.y + 1, W - 12, l.h - 2);
+      ctx.strokeRect(6, l.y + 1, W - 12, l.h - 2);
+      ctx.fillStyle = l.border + '99'; ctx.font = '8px Share Tech Mono'; ctx.textAlign = 'left';
+      ctx.fillText(l.label, 14, l.y + 14);
+    });
+    ions.forEach(n => {
+      n.y += n.vy;
+      n.x += Math.sin(t + n.ph) * .3;
+      if (n.cat && n.y < 6) { n.y = 248; n.x = 20 + Math.random() * (W - 40); }
+      if (!n.cat && n.y > 248) { n.y = 6; n.x = 20 + Math.random() * (W - 40); }
+      n.x = Math.max(14, Math.min(W - 14, n.x));
+      // trail
+      ctx.strokeStyle = n.col + '22'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(n.x, n.y - n.vy * 6); ctx.stroke();
+      // glow
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r * 2.8, 0, Math.PI * 2);
+      ctx.fillStyle = n.col + '40'; ctx.fill();
+      // core
+      ctx.shadowBlur = 5; ctx.shadowColor = n.col;
+      ctx.fillStyle = n.col; ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+      // label
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 8px Share Tech Mono'; ctx.textAlign = 'center';
+      ctx.fillText(n.lbl, n.x, n.y + 3);
+    });
+  }
+
+  function loop() { if (visible) { draw(); raf = requestAnimationFrame(loop); } }
+  const io = new IntersectionObserver(e => {
+    visible = e[0].isIntersecting;
+    if (visible && !raf) raf = requestAnimationFrame(loop);
+    else if (!visible) { cancelAnimationFrame(raf); raf = null; }
+  }, { threshold: 0.1 });
+  io.observe(canvas);
+}
+
+/* ══════════════════════════════════════════
+   11. CYCLE CHART — drawn once on scroll into view
+══════════════════════════════════════════ */
+function initCycleChart() {
+  const canvas = document.getElementById('cvCycle');
+  if (!canvas) return;
+  const W = canvas.clientWidth || 320, H = 185;
+  const ctx = setupCanvas(canvas, W, H);
+  const PAD = { t: 18, r: 12, b: 32, l: 40 };
+  const CW  = W - PAD.l - PAD.r, CH = H - PAD.t - PAD.b;
+  const STEPS = 5000;
+
+  // Pre-compute data
+  const pts = [];
+  for (let i = 0; i <= 50; i++) {
+    const c = (i / 50) * STEPS;
+    pts.push({
+      c,
+      li: Math.max(0, 100 * Math.pow(.9997, c * 3.5) - (c > 200 ? (c - 200) * .006 : 0)),
+      ae: Math.max(85, 100 - c * .0028 - (c > 3000 ? (c - 3000) * .003 : 0))
+    });
+  }
+
+  const xP = c => PAD.l + (c / STEPS) * CW;
+  const yP = p => PAD.t + (1 - p / 100) * CH;
+
+  let prog = 0, started = false, raf = null;
+
+  function draw(p) {
+    const N = Math.max(2, Math.floor(p * pts.length));
+    const sl = pts.slice(0, N);
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#020b14'; ctx.fillRect(0, 0, W, H);
+    // Grid
+    for (let g = 0; g <= 4; g++) {
+      const y = PAD.t + (g / 4) * CH;
+      ctx.strokeStyle = 'rgba(0,245,255,.06)'; ctx.lineWidth = .7;
+      ctx.beginPath(); ctx.moveTo(PAD.l, y); ctx.lineTo(PAD.l + CW, y); ctx.stroke();
+      ctx.fillStyle = 'rgba(0,245,255,.45)'; ctx.font = '8px Share Tech Mono'; ctx.textAlign = 'right';
+      ctx.fillText((100 - g * 25) + '%', PAD.l - 3, y + 3);
+    }
+    for (let g = 0; g <= 5; g++) {
+      const x = PAD.l + (g / 5) * CW;
+      ctx.fillStyle = 'rgba(0,245,255,.35)'; ctx.font = '7.5px Share Tech Mono'; ctx.textAlign = 'center';
+      ctx.fillText((g * 1000).toString(), x, PAD.t + CH + 13);
+    }
+    ctx.fillStyle = 'rgba(0,245,255,.3)'; ctx.font = '7px Share Tech Mono'; ctx.textAlign = 'center';
+    ctx.fillText('CYCLES', PAD.l + CW / 2, H - 2);
+
+    if (sl.length < 2) return;
+
+    // Li-Ion
+    if (AE.liion) {
+      const lg = ctx.createLinearGradient(0, 0, 0, H);
+      lg.addColorStop(0, 'rgba(255,61,107,.22)'); lg.addColorStop(1, 'rgba(255,61,107,0)');
+      ctx.fillStyle = lg; ctx.beginPath(); ctx.moveTo(xP(sl[0].c), yP(0));
+      sl.forEach(d => ctx.lineTo(xP(d.c), yP(d.li))); ctx.lineTo(xP(sl.at(-1).c), yP(0)); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#ff3d6b'; ctx.lineWidth = 2; ctx.shadowBlur = 4; ctx.shadowColor = '#ff3d6b';
+      ctx.beginPath(); sl.forEach((d, i) => i ? ctx.lineTo(xP(d.c), yP(d.li)) : ctx.moveTo(xP(d.c), yP(d.li))); ctx.stroke(); ctx.shadowBlur = 0;
+    }
+    // AE
+    if (AE.ae) {
+      const ag = ctx.createLinearGradient(0, 0, 0, H);
+      ag.addColorStop(0, 'rgba(0,245,255,.18)'); ag.addColorStop(1, 'rgba(0,245,255,0)');
+      ctx.fillStyle = ag; ctx.beginPath(); ctx.moveTo(xP(sl[0].c), yP(0));
+      sl.forEach(d => ctx.lineTo(xP(d.c), yP(d.ae))); ctx.lineTo(xP(sl.at(-1).c), yP(0)); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#00f5ff'; ctx.lineWidth = 2.5; ctx.shadowBlur = 7; ctx.shadowColor = '#00f5ff';
+      ctx.beginPath(); sl.forEach((d, i) => i ? ctx.lineTo(xP(d.c), yP(d.ae)) : ctx.moveTo(xP(d.c), yP(d.ae))); ctx.stroke(); ctx.shadowBlur = 0;
+    }
+    // Legend
+    ctx.textAlign = 'left'; ctx.font = '8px Share Tech Mono';
+    if (AE.ae)    { ctx.fillStyle = '#00f5ff'; ctx.fillRect(PAD.l, PAD.t + 2, 16, 2); ctx.fillStyle = 'rgba(0,245,255,.7)'; ctx.fillText('ATOMIC ENDURANCE', PAD.l + 20, PAD.t + 8); }
+    if (AE.liion) { ctx.fillStyle = '#ff3d6b'; ctx.fillRect(PAD.l + 132, PAD.t + 2, 16, 2); ctx.fillStyle = 'rgba(255,61,107,.7)'; ctx.fillText('Li-ION', PAD.l + 152, PAD.t + 8); }
+  }
+
+  function animate() {
+    if (prog < 1) { prog = Math.min(prog + .014, 1); draw(prog); raf = requestAnimationFrame(animate); }
+    else { draw(1); raf = null; }
+  }
+  AE.redrawers.cycle = () => draw(1);
+
+  new IntersectionObserver(es => {
+    if (es[0].isIntersecting && !started) { started = true; animate(); }
+  }, { threshold: .3 }).observe(canvas);
+}
+
+/* ══════════════════════════════════════════
+   12. ENERGY CHART
+══════════════════════════════════════════ */
+function initEnergyChart() {
+  const canvas = document.getElementById('cvEnergy');
+  if (!canvas) return;
+  const W = canvas.clientWidth || 320, H = 155;
+  const ctx = setupCanvas(canvas, W, H);
+  const PAD = { t: 14, r: 12, b: 24, l: 80 };
+  const CW = W - PAD.l - PAD.r, CH = H - PAD.t - PAD.b;
+  const MAX = 520;
+  const bars = [
+    { label: 'Lead-Acid',    val: 35,  col: '#3a5066' },
+    { label: 'NiMH',         val: 80,  col: '#4a6088' },
+    { label: 'LFP Li-Ion',   val: 160, col: '#aa3355' },
+    { label: 'NMC Li-Ion',   val: 250, col: '#dd2244' },
+    { label: 'ATOMIC END.', val: 450, col: '#00f5ff' },
+  ];
+  const BH = (CH - (bars.length + 1) * 5) / bars.length;
+  let prog = 0, started = false, hov = -1;
+
+  function draw(p) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#020b14'; ctx.fillRect(0, 0, W, H);
+    // x grid
+    for (let g = 0; g <= 5; g++) {
+      const x = PAD.l + (g / 5) * CW;
+      ctx.strokeStyle = 'rgba(0,245,255,.05)'; ctx.lineWidth = .7;
+      ctx.beginPath(); ctx.moveTo(x, PAD.t); ctx.lineTo(x, PAD.t + CH); ctx.stroke();
+      ctx.fillStyle = 'rgba(0,245,255,.35)'; ctx.font = '7px Share Tech Mono'; ctx.textAlign = 'center';
+      ctx.fillText((g * 100).toString(), x, PAD.t + CH + 11);
+    }
+    ctx.fillStyle = 'rgba(0,245,255,.25)'; ctx.font = '7px Share Tech Mono'; ctx.textAlign = 'center';
+    ctx.fillText('Wh/kg', PAD.l + CW / 2, H - 2);
+
+    bars.forEach((b, i) => {
+      const bw = p * (b.val / MAX) * CW;
+      const y  = PAD.t + i * (BH + 5) + 5;
+      const hl = i === hov;
+      // bg
+      ctx.fillStyle = 'rgba(255,255,255,.02)'; ctx.fillRect(PAD.l, y, CW, BH);
+      // bar
+      const gd = ctx.createLinearGradient(PAD.l, 0, PAD.l + bw, 0);
+      gd.addColorStop(0, b.col); gd.addColorStop(1, i === 4 ? '#00ff88' : b.col);
+      ctx.fillStyle = gd;
+      ctx.shadowBlur = i === 4 || hl ? 10 : 0; ctx.shadowColor = b.col;
+      ctx.fillRect(PAD.l, y + (hl ? -1 : 0), bw, BH + (hl ? 2 : 0)); ctx.shadowBlur = 0;
+      // label
+      ctx.fillStyle = i === 4 ? '#00f5ff' : 'rgba(255,255,255,.4)';
+      ctx.font = (i === 4 ? 'bold ' : '') + '8px Share Tech Mono'; ctx.textAlign = 'right';
+      ctx.fillText(b.label, PAD.l - 3, y + BH * .72);
+      // value
+      if (bw > 20) {
+        ctx.fillStyle = i === 4 ? '#00f5ff' : 'rgba(255,255,255,.45)';
+        ctx.font = '7px Share Tech Mono'; ctx.textAlign = 'left';
+        ctx.fillText(Math.round(b.val * p) + ' Wh/kg', PAD.l + bw + 3, y + BH * .72);
+      }
+    });
+  }
+
+  function animate() {
+    if (prog < 1) { prog = Math.min(prog + .015, 1); draw(prog); requestAnimationFrame(animate); }
+    else draw(1);
+  }
+
+  // Hover tooltip
+  const tip = document.getElementById('tip');
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const my = (e.clientY - rect.top) * (H / rect.height);
+    hov = -1;
+    bars.forEach((b, i) => {
+      const y = PAD.t + i * (BH + 5) + 5;
+      if (my >= y && my <= y + BH) hov = i;
+    });
+    if (hov >= 0) {
+      const b = bars[hov];
+      tip.querySelector('.tt1').textContent = b.label;
+      tip.querySelector('.tt2').textContent = b.val + ' Wh/kg';
+      tip.querySelector('.tt3').textContent = hov >= 2 && hov <= 3 ? 'Li-Ion baseline' : '';
+      tip.style.display = 'block'; tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY - 38) + 'px';
+    } else { tip.style.display = 'none'; }
+    draw(1);
+  });
+  canvas.addEventListener('mouseleave', () => { hov = -1; tip.style.display = 'none'; draw(1); });
+
+  AE.redrawers.energy = () => draw(1);
+  new IntersectionObserver(es => {
+    if (es[0].isIntersecting && !started) { started = true; animate(); }
+  }, { threshold: .3 }).observe(canvas);
+}
+
+/* ══════════════════════════════════════════
+   13. RADAR CHART
+══════════════════════════════════════════ */
+function initRadarChart() {
+  const canvas = document.getElementById('cvRadar');
+  if (!canvas) return;
+  const W = canvas.clientWidth || 300, H = 270;
+  const ctx = setupCanvas(canvas, W, H);
+  const cx = W / 2, cy = H / 2 - 12, R = Math.min(W, H) / 2 - 48;
+  const axes = ['ENERGY\nDENSITY','CYCLE\nLIFE','SAFETY','POWER\nDENSITY','THERMAL\nSTABILITY','COST\nEFFICIENCY'];
+  const N = axes.length;
+  const liion = [.55,.15,.40,.55,.30,.70];
+  const ae    = [.90,.95,.92,.85,.90,.60];
+  let prog = 0, started = false;
+
+  function pt(i, v) {
+    const a = (i / N) * Math.PI * 2 - Math.PI / 2;
+    return { x: cx + Math.cos(a) * R * v, y: cy + Math.sin(a) * R * v };
+  }
+
+  function draw(p) {
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#020b14'; ctx.fillRect(0, 0, W, H);
+    // web
+    for (let r = 1; r <= 5; r++) {
+      ctx.strokeStyle = 'rgba(0,245,255,.07)'; ctx.lineWidth = .8; ctx.beginPath();
+      for (let i = 0; i < N; i++) { const pp = pt(i, r / 5); i ? ctx.lineTo(pp.x, pp.y) : ctx.moveTo(pp.x, pp.y); }
+      ctx.closePath(); ctx.stroke();
+    }
+    for (let i = 0; i < N; i++) {
+      const pp = pt(i, 1); ctx.strokeStyle = 'rgba(0,245,255,.08)'; ctx.lineWidth = .8;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(pp.x, pp.y); ctx.stroke();
+    }
+    // labels
+    axes.forEach((lbl, i) => {
+      const pp = pt(i, 1.22);
+      ctx.fillStyle = 'rgba(0,245,255,.6)'; ctx.font = '7.5px Share Tech Mono'; ctx.textAlign = 'center';
+      lbl.split('\n').forEach((ln, li) => ctx.fillText(ln, pp.x, pp.y + li * 9 - 3));
+    });
+    // Li-Ion
+    if (AE.liion) {
+      ctx.fillStyle = 'rgba(255,61,107,.1)'; ctx.strokeStyle = 'rgba(255,61,107,.5)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); liion.forEach((v, i) => { const pp = pt(i, v * p); i ? ctx.lineTo(pp.x, pp.y) : ctx.moveTo(pp.x, pp.y); }); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    // AE
+    if (AE.ae) {
+      ctx.fillStyle = 'rgba(0,245,255,.15)'; ctx.strokeStyle = '#00f5ff'; ctx.lineWidth = 2;
+      ctx.shadowBlur = 8; ctx.shadowColor = '#00f5ff';
+      ctx.beginPath(); ae.forEach((v, i) => { const pp = pt(i, v * p); i ? ctx.lineTo(pp.x, pp.y) : ctx.moveTo(pp.x, pp.y); }); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+      ae.forEach((v, i) => {
+        const pp = pt(i, v * p);
+        ctx.shadowBlur = 6; ctx.shadowColor = '#00f5ff';
+        ctx.fillStyle = '#00f5ff'; ctx.beginPath(); ctx.arc(pp.x, pp.y, 3, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+      });
+    }
+    // Legend
+    const ly = H - 30;
+    if (AE.ae)    { ctx.fillStyle = '#00f5ff'; ctx.fillRect(12, ly, 16, 2); ctx.fillStyle = 'rgba(0,245,255,.7)'; ctx.font = '7.5px Share Tech Mono'; ctx.textAlign = 'left'; ctx.fillText('ATOMIC ENDURANCE', 32, ly + 6); }
+    if (AE.liion) { ctx.fillStyle = '#ff3d6b'; ctx.fillRect(12, ly + 13, 16, 2); ctx.fillStyle = 'rgba(255,61,107,.7)'; ctx.fillText('Li-ION BASELINE', 32, ly + 19); }
+  }
+
+  function animate() {
+    if (prog < 1) { prog = Math.min(prog + .015, 1); draw(prog); requestAnimationFrame(animate); }
+    else draw(1);
+  }
+  AE.redrawers.radar = () => draw(1);
+  new IntersectionObserver(es => {
+    if (es[0].isIntersecting && !started) { started = true; animate(); }
+  }, { threshold: .3 }).observe(canvas);
+}
+
+/* ══════════════════════════════════════════
+   14. OUTCOME COUNTERS
+══════════════════════════════════════════ */
+function initCounters() {
+  const els = document.querySelectorAll('.os-n[data-target]');
+  let done = false;
+  new IntersectionObserver(es => {
+    if (es[0].isIntersecting && !done) {
+      done = true;
+      els.forEach((el, idx) => {
+        const target = parseInt(el.dataset.target);
+        const sfx = el.dataset.sfx || '';
+        const dur = 1600 + idx * 150;
+        let start = null;
+        function step(ts) {
+          if (!start) start = ts;
+          const t = Math.min((ts - start) / dur, 1);
+          el.textContent = Math.round(easeOut(t) * target) + (t >= 1 ? sfx : '');
+          if (t < 1) requestAnimationFrame(step);
+        }
+        setTimeout(() => requestAnimationFrame(step), idx * 80);
+      });
+    }
+  }, { threshold: .5 }).observe(els[0]);
+}
+
+/* ══════════════════════════════════════════
+   15. OUTCOME PARTICLES — CSS only, very light
+══════════════════════════════════════════ */
+function initOutcomeParticles() {
+  const cont = document.getElementById('out-particles');
+  if (!cont) return;
+  // Pure CSS particles — no canvas loop
+  const style = document.createElement('style');
+  style.textContent = `
+    .op { position:absolute; border-radius:50%; pointer-events:none; animation:opFloat linear infinite; }
+    @keyframes opFloat { 0%{transform:translateY(100vh) translateX(0);opacity:0} 10%{opacity:.8} 90%{opacity:.6} 100%{transform:translateY(-60px) translateX(var(--dx));opacity:0} }
+  `;
+  document.head.appendChild(style);
+  for (let i = 0; i < 25; i++) {
+    const d = document.createElement('div');
+    const size = Math.random() * 3 + 1;
+    const col = Math.random() > .45 ? '#00f5ff' : '#00ff88';
+    d.className = 'op';
+    d.style.cssText = `
+      width:${size}px;height:${size}px;background:${col};box-shadow:0 0 6px ${col};
+      left:${Math.random() * 100}%;bottom:0;
+      --dx:${(Math.random() - .5) * 80}px;
+      animation-duration:${6 + Math.random() * 8}s;
+      animation-delay:${Math.random() * 6}s;
+      opacity:0;
+    `;
+    cont.appendChild(d);
+  }
+}
+</script>
+</body>
+</html>
